@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 4 of 6. Choose between batch, serverless and always-on endpoints in SageMaker by waiting time and monthly cost. Slow first answers, scaling and assumptions. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Where should it answer? - learn aws ml engineer with phoebe">
+<meta property="og:description" content="Session 4 of 6. Choose between batch, serverless and always-on endpoints in SageMaker by waiting time and monthly cost. Slow first answers, scaling and assumptions. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-ml-engineer-with-phoebe/courses/04-where-should-it-answer.html">
+<!-- social:end -->
+<title>Session 4 · Where should it answer? - learn aws ml engineer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-ml-engineer-with-phoebe</a> / Session 4 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">ML Engineering on SageMaker with Phoebe · Session 4 of 6</div>
+<h1>Where should it <span class="accent">answer?</span></h1>
+<p class="sub">One model, three users. One can wait until the morning, one waits ten seconds, and one asks four million times a day. This session shows how to choose by the clock and by the bill.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Three ways, clock, bill</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Now three people want the model. Reception needs its list at 07:30. The booking page wants to show a green circle when a patient chooses a time. And a partner website asks more than four million times a day. Somebody suggests two machines for each of them, always on. For the morning list, they would work for three seconds a day and cost $168 a month.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> One way to run the model for each user, with a monthly price that you can explain.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers three ways to run a model</span><h2>A bus, a taxi or your own driver</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The model is the same file each time. What changes is the machine around it: when does it start, and what do you pay for?</p>
+<figure class="zoomable"><svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three ways to run a model over one day. Batch: a machine runs for a few minutes in the morning and stops. Serverless: small pieces of work whenever a question comes, and the first one after a quiet time is slow. Always on: machines run for 24 hours, more of them when it is busy.">
+<defs><filter id="waSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="waAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.waH{font:800 13px Inter,sans-serif;fill:#1B2038}.waS{font:400 12px Inter,sans-serif;fill:#1B2038}.waA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#waSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M180 92 L850 92"/><path d="M180 184 L850 184"/><path d="M180 290 L850 290"/><rect x="368" y="56" width="16" height="36" fill="#86DDB8"/><rect x="412" y="164" width="6" height="20" fill="#86DDB8"/><rect x="424" y="164" width="6" height="20" fill="#86DDB8"/><rect x="437" y="164" width="6" height="20" fill="#86DDB8"/><rect x="452" y="164" width="6" height="20" fill="#86DDB8"/><rect x="466" y="164" width="6" height="20" fill="#86DDB8"/><rect x="530" y="164" width="6" height="20" fill="#86DDB8"/><rect x="541" y="164" width="6" height="20" fill="#86DDB8"/><rect x="556" y="164" width="6" height="20" fill="#86DDB8"/><rect x="570" y="164" width="6" height="20" fill="#86DDB8"/><rect x="586" y="164" width="6" height="20" fill="#86DDB8"/><rect x="600" y="164" width="6" height="20" fill="#86DDB8"/><rect x="668" y="164" width="6" height="20" fill="#86DDB8"/><rect x="680" y="164" width="6" height="20" fill="#86DDB8"/><rect x="694" y="164" width="6" height="20" fill="#86DDB8"/><rect x="708" y="164" width="6" height="20" fill="#86DDB8"/><rect x="388" y="144" width="22" height="40" fill="#FFFFFF" stroke-dasharray="5 4"/><rect x="506" y="144" width="22" height="40" fill="#FFFFFF" stroke-dasharray="5 4"/><rect x="644" y="144" width="22" height="40" fill="#FFFFFF" stroke-dasharray="5 4"/><path d="M180 290 L180 262 L400 262 L400 244 L460 244 L460 226 L560 226 L560 244 L720 244 L720 262 L850 262 L850 290 Z" fill="#C3CCEA"/></g>
+<text class="waH" x="24" y="78">Batch</text><text class="waS" x="24" y="97">a file, then stop</text><text class="waH" x="24" y="170">Serverless</text><text class="waS" x="24" y="189">pay for answers</text><text class="waH" x="24" y="262">Always on</text><text class="waS" x="24" y="281">pay for hours</text><text class="waS" x="394" y="72">5 minutes, once a day</text><text class="waS" x="724" y="150">dashed: a slow start</text><text class="waS" x="572" y="220">more machines when it is busy</text><text class="waS" x="180" y="316">00:00</text><text class="waS" x="348" y="316">06:00</text><text class="waS" x="498" y="316">12:00</text><text class="waS" x="666" y="316">18:00</text><text class="waS" x="818" y="316">24:00</text></svg><figcaption>🔍 Click to zoom - one day, three ways: colour means that you pay</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>The three ways<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Way</th><th>In SageMaker</th><th>You pay for</th></tr><tr><td><strong>A file at once</strong></td><td><strong>Batch transform</strong>. It starts a machine, answers a file from S3, and stops</td><td>The minutes of the machine</td></tr><tr><td><strong>Now and then</strong></td><td><strong>Serverless inference</strong>. AWS starts something small when a question comes</td><td>The time of the answers, and data</td></tr><tr><td><strong>All the time</strong></td><td>A <strong>real-time endpoint</strong>. One or more machines wait for questions</td><td>Every hour, also at night</td></tr></table><p>The same small machine costs $0.115 an hour in US East for batch and for always on. Five minutes each morning are about $0.29 a month. All month is about $84.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The slow first answer<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>After a quiet time, a serverless endpoint has gone to sleep. The next question waits until it is awake. AWS calls this a <strong>cold start</strong>, and it does not say how long it takes. It depends on the size of your model and its container.</p><p>In the drill we assume 8 seconds. In the AWS lab you measure your own. If somebody cannot wait, you can pay to keep some of it awake. This is called <strong>provisioned concurrency</strong>.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Limits of serverless<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>It has 1 to 6 GB of memory and no graphics processor. A question can be up to 4 MB, and an answer may take 60 seconds. One endpoint can work on at most 200 questions at the same time, and new accounts start much lower. You also cannot send a few users to a second version, as in session 3.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>A fourth way, for heavy work<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>Asynchronous inference</strong> takes a question, puts it into a queue, and writes the answer to S3 later. A question can be 1 GB, and an answer may take an hour. With the right setting, it goes down to zero machines when the queue is empty. Good for long videos or large scans. Not needed here.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers waiting time and the bill</span><h2>Ask first who is waiting</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">&quot;It must be real time&quot; is what everybody says at first. So ask back: who looks at the screen, and what do they do in the next minute? Reception prints the list and makes coffee.</p>
+<p><strong>Try it.</strong> Change one thing at a time. When does the green line move, and why?</p>
+<div class="lp-box" id="where-lab"></div>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two questions decide. First: how long may the answer take? This removes the ways that are too slow. Then: which of the others is cheapest? If they differ by less than a dollar a month, take the one with the least work.">
+<defs><filter id="wbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="27" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="wbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.wbH{font:800 13px Inter,sans-serif;fill:#1B2038}.wbS{font:400 12px Inter,sans-serif;fill:#1B2038}.wbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#wbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="60" width="170" height="64" rx="10" fill="#FFFFFF"/><rect x="250" y="60" width="190" height="64" rx="10" fill="#F0F3FC"/><rect x="500" y="60" width="160" height="64" rx="10" fill="#F0F3FC"/><rect x="716" y="60" width="140" height="64" rx="10" fill="#86DDB8"/><path d="M198 92 L244 92" marker-end="url(#wbAr)"/><path d="M444 92 L494 92" marker-end="url(#wbAr)"/><path d="M664 92 L710 92" marker-end="url(#wbAr)"/><path d="M345 128 L345 176" marker-end="url(#wbAr)"/><rect x="250" y="182" width="190" height="54" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M580 128 L580 176" marker-end="url(#wbAr)"/><rect x="500" y="182" width="206" height="54" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><circle cx="50" cy="34" r="14" fill="#FFFFFF"/><path d="M50 24 L50 34 L58 39"/></g>
+<text class="wbH" x="40" y="88">One user</text><text class="wbS" x="40" y="108">not the whole company</text><text class="wbH" x="266" y="88">May it take that long?</text><text class="wbS" x="266" y="108">count the slow start</text><text class="wbH" x="516" y="88">What is the bill?</text><text class="wbS" x="516" y="108">for one month</text><text class="wbH" x="732" y="88">One way</text><text class="wbS" x="732" y="108">for this user</text><text class="wbS" x="266" y="205">No? Then this way is out.</text><text class="wbS" x="266" y="223">The price does not matter</text><text class="wbS" x="516" y="205">Under $1 apart: take the</text><text class="wbS" x="516" y="223">one that is least work</text><text class="wbS" x="24" y="276">In the drill, three users of the same model get three different answers.</text></svg><figcaption>🔍 Click to zoom - first the clock, then the bill</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Do the sum on paper<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Three small sums are enough:</p><ol><li><strong>Batch:</strong> (start + number of questions x time for one) x price of the machine.</li><li><strong>Serverless:</strong> number of questions x time for one x price for a second.</li><li><strong>Always on:</strong> number of machines x hours x price of the machine.</li></ol><p>For serverless with 2 GB, a second costs $0.00004. So 235 bookings a day cost two cents a month.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>A few cents are not a reason<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>For the morning list, serverless is even cheaper than batch: less than a cent, not 24 cents. Still, take batch. It reads a file and writes a file next to it, with no program of your own. For serverless, you write one that asks 43 times, tries again after an error, and saves the answers. Your time costs more than 24 cents.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Name your assumptions<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Four numbers in the drill are guesses: the time for one answer, the start of a machine, the slow first answer, and how much one machine can do. Write them at the top of your file, and tell the customer which ones they are. Then measure them, in this order: first the one that could change your choice.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers scaling an endpoint that is always on</span><h2>Four machines at eleven, two at night</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The partner website is busy at 11:00 and quiet at 03:00. If you buy enough machines for 11:00 and leave them on, you pay $336 a month. If the number follows the day, you pay $217.</p>
+<details class="card" open><summary><span class="mode live">Live</span>How it works<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>You set the smallest and the largest number of machines, and a target: how many questions should one machine answer in a minute? SageMaker then adds and removes machines to stay near this target. This is <strong>target tracking</strong>.</p><ul><li>Leave room. New machines need minutes to start. In the drill, we plan each one 70% full.</li><li>Keep at least two, so that one may fail.</li><li>Find the target with a test. Send more and more questions to one machine until it gets slow.</li></ul></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>The two commands<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Follow the day</span>aws application-autoscaling register-scalable-target \
+  --service-namespace sagemaker \
+  --resource-id endpoint/partner/variant/live \
+  --scalable-dimension sagemaker:variant:DesiredInstanceCount \
+  --min-capacity 2 --max-capacity 6
+
+aws application-autoscaling put-scaling-policy \
+  --policy-name follow-the-day --policy-type TargetTrackingScaling \
+  --service-namespace sagemaker \
+  --resource-id endpoint/partner/variant/live \
+  --scalable-dimension sagemaker:variant:DesiredInstanceCount \
+  --target-tracking-scaling-policy-configuration '{
+    "TargetValue": 2500,
+    "PredefinedMetricSpecification": {
+      "PredefinedMetricType": "SageMakerVariantInvocationsPerInstance"}}'</div><p>The target is for one minute: 60 questions a second, 70% full, is about 2,500. These commands have not been run.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Down to zero?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>An always-on endpoint can also go down to zero machines, if it is set up with <strong>inference components</strong>. But then AWS needs several minutes to start one again, and until then, each question gets an error. So this is for a test system at night, not for patients.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Many small models<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>If each of 200 clinics had its own model, you would not start 200 endpoints. A <strong>multi-model endpoint</strong> keeps many models behind one address, and loads each one when it is needed. The first question for a model that was not used lately is slower.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Go deeper<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-dataops-with-phoebe/">DataOps ↗</a>, session B6, builds an address for a model with open-source tools. <a href="https://phoebefu6.github.io/learn-aws-serverless-with-phoebe/">Serverless and Event-Driven Apps ↗</a> explains cold starts for AWS Lambda. A small model can also run there, without SageMaker.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Sometimes, nobody needs to wait.</strong> The booking page wants a score while the patient is choosing. But you know most patients already. Calculate all scores at night, save them in a table, and the page only looks one up. That is faster than any endpoint, and there is one thing less that can break. Ask for this before you build an address for the model.</p></div></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>One model, three users, three bills</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get one day of questions. For each user, find out how long the answer may take, what each way costs, and choose. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="4" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>users.csv</code> and <code>requests.csv</code> in <code>starter/session-04</code>. Guess the best way for each user, and write it down. When does the booking page have quiet times?</p></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-04
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> The first four are small sums. In <code>slow_ones</code>, count the minutes between two questions carefully. <code>choose</code> decides, and the clock comes before the bill.</p><div class="prompt-box good"><span class="label">★ The five functions</span>batch(questions)                       seconds and dollars for one run a day
+slow_ones(minutes)                     how often is the first answer slow?
+serverless(questions, slow)            longest wait and dollars
+machines(busiest)                      how many, for each hour
+choose(options, may_wait)              first the clock, then the bill</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Were your guesses right? For the partner website, two ways are fast enough. What decides?</p><div class="prompt-box good"><span class="label">★ What you should see</span>                  questions  may wait              batch       serverless        always on
+                      a day                 wait   month     wait   month     wait   month
+morning list             43    1800 s       243s   $0.24     8.1s   $0.00     0.1s $167.90
+                 slow first answers: 1. Machines in the 24 hours: 2 to 2
+                 -&gt; batch
+booking page            235      12 s       254s   $0.25     8.1s   $0.02     0.1s $167.90
+                 slow first answers: 6. Machines in the 24 hours: 2 to 2
+                 -&gt; serverless
+partner website   4,503,053     0.5 s   270,423s $262.75     0.1s $328.72     0.1s $216.87
+                 slow first answers: 0. Machines in the 24 hours: 2 to 4
+                 -&gt; always on
+
+With 4 machines all day and night, the partner website costs $335.80 a month.</div></div><div class="step"><p><strong>Tell the customer (3 min).</strong> Out loud, in under a minute: what does each user get, what does it cost, and which number did you guess? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "The three users need three different things. For the morning list, a machine starts, writes the file and stops: 24 cents a month. The booking page gets a serverless address. That costs a few cents, but after a quiet time the first patient waits about eight seconds. I guessed this number, and I will measure it this week. The partner website needs machines all day: two at night and up to four in the day, about $217 a month. Should the partner pay for that?"</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def batch(questions: int) -&gt; tuple[float, float]:
+    """(seconds until all answers are there, dollars a month) for one run each day.
+
+    The machine needs START seconds, and then ANSWER seconds for each question. You pay for all of it.
+    """
+    seconds = START + questions * ANSWER
+    return seconds, seconds / 3600 * MACHINE * DAYS
+
+
+def slow_ones(minutes: list[int], quiet: int = QUIET) -&gt; int:
+    """How many slow first answers does a day have? `minutes` are the minutes with questions, in order.
+
+    An answer is slow if at least `quiet` minutes before it had no question. From 480 (08:00) to 491, ten minutes had
+    none. Every day looks the same. So before the first question of the day comes the last one of yesterday, which is
+    minutes[-1] - 1440.
+    """
+    if not minutes:
+        return 0
+    return sum(later - earlier - 1 &gt;= quiet for earlier, later in zip([minutes[-1] - 1440, *minutes], minutes))
+
+
+def serverless(questions: int, slow: int) -&gt; tuple[float, float]:
+    """(the longest wait in seconds, dollars a month). You pay for the seconds of the answers.
+
+    The longest wait is ANSWER, plus COLD if there is at least one slow answer. The slow start is free here: AWS says
+    that you pay for the time to process requests, but look at your own bill.
+    """
+    return ANSWER + (COLD if slow else 0), questions * ANSWER * SERVERLESS * DAYS
+
+
+def machines(busiest: list[int], each: float = EACH, full: float = 0.7, least: int = 2) -&gt; list[int]:
+    """How many machines each hour needs. `busiest` has the questions per second in the busiest minute of each hour.
+
+    Plan a machine only `full` (70%) full, so that there is room when more questions come. Never go under `least`
+    machines, so that one can fail.
+    """
+    return [max(least, ceil(second / (each * full))) for second in busiest]
+
+
+def choose(options: list[dict], may_wait: float, small: float = 1.0) -&gt; str:
+    """The way to run the model. Each option has "name", "wait" and "month". The first in the list is the least work.
+
+    Only options with a wait of at most `may_wait` are possible. Of those, take the first one that costs at most
+    `small` dollars more than the cheapest. If none is possible, return "nothing fits".
+    """
+    possible = [option for option in options if option["wait"] &lt;= may_wait]
+    if not possible:
+        return "nothing fits"
+    cheapest = min(option["month"] for option in possible)
+    return next(option["name"] for option in possible if option["month"] &lt;= cheapest + small)
+
+
+# ---- given: the report ----</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: change your guesses<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Set <code>COLD</code> to 15. Which user changes, and what does this cost? Then set <code>ANSWER</code> to 0.03 and to 0.2. When does the partner website move to another way? A choice that changes with every guess needs a measurement. A choice that stays does not.</p><p>Then look at the price for keeping serverless awake on AWS's page, and add a fourth way.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 5</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Ask it how to run a model for a morning list of 43 patients. Does it ask who is waiting? Does it suggest a machine that is always on?</li><li><strong>Find one system at work that is always on.</strong> When was it last used at night? Work out what the quiet hours cost in a month.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 4 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · Reception needs 43 scores at 07:30, once a day. What fits best?</p><button class="qopt" type="button">A · A real-time endpoint with two machines</button><button class="qopt" type="button">B · A batch job at 06:45</button><button class="qopt" type="button">C · A multi-model endpoint</button><button class="qopt" type="button">D · Serverless with provisioned concurrency</button><p class="qwhy">Nobody waits at the screen. The machine works for a few minutes and stops.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">2 · A serverless endpoint answers in 0.1 seconds. In the morning, one patient waits for nine seconds. What is the most likely reason?</p><button class="qopt" type="button">A · The patient has a slow phone</button><button class="qopt" type="button">B · The model is wrong</button><button class="qopt" type="button">C · Too many patients at the same time</button><button class="qopt" type="button">D · It was asleep, and this was the first question after a quiet time</button><p class="qwhy">This is a cold start. Measure it, and ask if this user can live with it.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · An endpoint may go down to zero machines at night. What happens to the first question in the morning?</p><button class="qopt" type="button">A · It gets an error, until a machine has started some minutes later</button><button class="qopt" type="button">B · It waits for one second</button><button class="qopt" type="button">C · AWS answers it with another model</button><button class="qopt" type="button">D · It is saved and answered later</button><p class="qwhy">Going down to zero saves money, but it is not for people who are waiting. Asynchronous inference would put the question into a queue.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: batch transform, serverless, asynchronous and real-time inference</span><span class="note">What each one does, limits, cold starts; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: automatic scaling, scaling to zero, multi-model endpoints</span><span class="note">Targets, limits, errors while a machine starts; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS price list for SageMaker, US East</span><span class="note">Machines and serverless seconds; list of 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Certified Machine Learning Engineer - Associate exam guide, MLA-C02</span><span class="note">Domain 3 and domain 4 in part: choosing how to run a model, scaling, cost</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">The time of a slow first answer</span><span class="note">Not published by AWS. A guess here, measured in the AWS lab</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The three users and their questions are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 4 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Who is waiting?</b><span>Ask this before you talk about machines.</span></div><div class="cheat-item"><b>Clock, then bill</b><span>Too slow is out, also if it is cheap.</span></div><div class="cheat-item"><b>Batch</b><span>A file in, a file out, and the machine is gone.</span></div><div class="cheat-item"><b>Serverless</b><span>Cheap for few questions. The first one is slow.</span></div><div class="cheat-item"><b>Always on</b><span>For many questions, or for people who cannot wait.</span></div><div class="cheat-item"><b>Name your guesses</b><span>And measure the one that could change the choice.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>It looks wrong because it works. Reception calls the patients on the list, and most of them come. Now the numbers say that the model was wrong. Is it?</p></div>
+<footer class="pagefoot"><span>Session 4 of 6 · learn-aws-ml-engineer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="03-may-this-model-go-live.html">← Prev: May this model go live?</a> &nbsp;·&nbsp; <a href="05-wrong-because-it-works.html">Next: It looks wrong because it works →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

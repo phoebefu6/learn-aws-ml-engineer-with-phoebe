@@ -1,0 +1,401 @@
+id,text,group,urgent
+N-001,I would like to order my medicine again. Order number 71459.,medicine,no
+N-002,I have a question about my visit on Tuesday 20 January.,question,no
+N-003,I have a question about my visit on Friday 9 March.,question,no
+N-004,"Good morning, repeat of the usual please, for my father",medicine,no
+N-005,"my dose was changed at the hospital, please update the order. Please order it",medicine,no
+N-006,"need a visit for my son, he has a rash, I need an appointment",book,no
+N-007,"could I get two months of tablets, I am travelling. Please order it",medicine,no
+N-008,I would like to move my visit on Thursday 4 March to another day.,move,no
+N-009,does the visit cost anything if I am from abroad please,question,no
+N-010,I would like to book a visit on Monday 9 March.,book,no
+N-011,hi how much is a letter for my employer Many thanks,question,no
+N-012,"hi please send my prescription to the pharmacy on High Street, I need a new prescription",medicine,no
+N-013,"Good morning, my dose was changed at the hospital, please update the order Many thanks",medicine,no
+N-014,I would like to move my visit on Monday 4 January to another day.,move,no
+N-015,"Hi, I missed my visit last week, sorry, can I get a new one Many thanks",book,no
+N-016,"Good morning, would Tuesday at 11:30 be possible in place of Wednesday Many thanks",move,no
+N-017,I would like to move my visit on Friday 20 February to another day.,move,no
+N-018,I would like to cancel my visit on Monday 13 March.,cancel,no
+N-019,I would like to order my medicine again. Order number 44407.,medicine,no
+N-020,"hi booked twice by mistake, please remove one, please cancel",cancel,no
+N-021,"Hi, is dr Patel still working at Mill Lane Many thanks",question,no
+N-022,I have a question about my visit on Monday 17 March.,question,no
+N-023,can you delete the visit that my son made for me Thanks,cancel,no
+N-024,"I have chest pain since this morning, can I come today",book,yes
+N-025,"do I need to wear a mask, can you tell me",question,no
+N-026,"pressure on my chest and my arm feels strange, any free time today",book,yes
+N-027,"Good morning, what time do you close on Tuesday, do you know",question,no
+N-028,"Good morning, we have two visits on different days, can both be on Thursday please",move,no
+N-029,I would like to cancel my visit on Thursday 28 February.,cancel,no
+N-030,"my knee is better, you can free the appointment. Please cancel my appointment",cancel,no
+N-031,"Dear team, it was sorted by the pharmacy, no visit needed",cancel,no
+N-032,"can we move the visit, my face is suddenly numb on one side",move,yes
+N-033,"Hi, do you speak Polish or do I need someone with me",question,no
+N-034,"hi which bus goes to Orchard Road, do you know",question,no
+N-035,"no longer need my 11:15 time on Tuesday, please cancel",cancel,no
+N-036,I would like to move my visit on Wednesday 8 January to another day.,move,no
+N-037,"hi the chemist gave me the wrong strength, please check. Please order it",medicine,no
+N-038,hi my order from 14 January never arrived,medicine,no
+N-039,"I have not been for two years, time for a check-up I think thank you",book,no
+N-040,I would like to cancel my visit on Friday 24 February.,cancel,no
+N-041,"Hi, can my wife come with me into the room ?",question,no
+N-042,I would like to order my medicine again. Order number 20136.,medicine,no
+N-043,"my mother needs a home visit, how soon is possible, what is free",book,no
+N-044,"Dear team, I have Wednesday at 9:00 but need an afternoon. Is another day possible",move,no
+N-045,I would like to cancel my visit on Wednesday 11 March.,cancel,no
+N-046,I would like to cancel my visit on Tuesday 11 January.,cancel,no
+N-047,I have a question about my visit on Thursday 10 January.,question,no
+N-048,I would like to book a visit on Monday 3 February.,book,no
+N-049,hi doctor asked me to come two weeks later than planned ?,move,no
+N-050,hi need my eye drops again. Please order it,medicine,no
+N-051,I would like to move my visit on Thursday 19 March to another day.,move,no
+N-052,I would like to cancel my visit on Tuesday 7 January.,cancel,no
+N-053,I would like to cancel my visit on Friday 13 March.,cancel,no
+N-054,could I have the liquid and not the tablets Many thanks,medicine,no
+N-055,I have a question about my visit on Friday 4 February.,question,no
+N-056,"Dear team, please take me off the list for 22 January Thanks",cancel,no
+N-057,"Dear team, I will not make it tomorrow and I do not want a new time",cancel,no
+N-058,hi which bus goes to Orchard Road,question,no
+N-059,"Hello, same pills as last month please",medicine,no
+N-060,"Hello, I do not need the visit any more, I feel fine, I want to cancel",cancel,no
+N-061,when is the next free time for a skin check Thanks,book,no
+N-062,"Hello, I am ill and will not come today, so cancel it please",cancel,no
+N-063,please cancel both visits for the children. Please cancel my appointment,cancel,no
+N-064,can I pay by card. Just a question,question,no
+N-065,"Dear team, I cannot come on Thursday, sorry",cancel,no
+N-066,"Dear team, need a visit for my son, he has a rash",book,no
+N-067,"hi want to see the nurse about my feet, when can I be seen",book,no
+N-068,"took too many tablets by mistake, is that bad",medicine,yes
+N-069,hi I am ill and will not come today,cancel,no
+N-070,"forget my visit next week, thanks Thanks",cancel,no
+N-071,"Good morning, train is cancelled, could I come at 10:15 instead, can I change it",move,no
+N-072,"hi the bus strike is on Thursday, so can we do Friday",move,no
+N-073,I would like to order my medicine again. Order number 62598.,medicine,no
+N-074,I would like to order my medicine again. Order number 16967.,medicine,no
+N-075,I would like to cancel my visit on Thursday 28 March.,cancel,no
+N-076,I would like to move my visit on Wednesday 9 March to another day.,move,no
+N-077,"not coming on 3 February, too expensive to travel, I want to cancel",cancel,no
+N-078,I would like to move my visit on Friday 4 March to another day.,move,no
+N-079,"I cannot come on Wednesday, do you have Thursday instead. Is another day possible",move,no
+N-080,I would like to order my medicine again. Order number 66331.,medicine,no
+N-081,I have not had my tablets this month Many thanks,medicine,no
+N-082,"the 10:30 time is too early for me, anything after lunch ?",move,no
+N-083,I would like to book a visit on Thursday 18 February.,book,no
+N-084,hi you can close my visit for 6 January,cancel,no
+N-085,"Hi, do you speak Polish or do I need someone with me",question,no
+N-086,I would like to order my medicine again. Order number 16049.,medicine,no
+N-087,"Hello, not coming on 1 February, too expensive to travel please",cancel,no
+N-088,"Dear team, is there a free slot at Mill Lane on 17 January Many thanks",book,no
+N-089,I have a question about my visit on Monday 1 January.,question,no
+N-090,the packet says no repeats left. Please order it,medicine,no
+N-091,"Good morning, can I get my records by email",question,no
+N-092,I would like to order my medicine again. Order number 71968.,medicine,no
+N-093,I would like to book a visit on Tuesday 23 March.,book,no
+N-094,"Dear team, I have not been for two years, time for a check-up I think, when can I be seen",book,no
+N-095,"Hi, I need to talk to a doctor about my sleep, what is free",book,no
+N-096,is it possible to swap my Wednesday visit for one next week Many thanks,move,no
+N-097,I would like to move my visit on Tuesday 14 March to another day.,move,no
+N-098,I would like to order my medicine again. Order number 27270.,medicine,no
+N-099,"Hi, the bus strike is on Friday, so can we do Monday",move,no
+N-100,could my visit be earlier on the same day Thanks,move,no
+N-101,I would like to move my visit on Wednesday 23 February to another day.,move,no
+N-102,"Hi, train is cancelled, could I come at 12:45 instead, can I change it",move,no
+N-103,"why did I get two text messages about Friday, do you know",question,no
+N-104,please push my appointment back by a week please,move,no
+N-105,"please do not expect me on Tuesday, please cancel",cancel,no
+N-106,"Hi, I will be late on Friday, is a later time free, I need another time",move,no
+N-107,I would like to book a visit on Tuesday 24 January.,book,no
+N-108,I have a question about my visit on Thursday 23 February.,question,no
+N-109,"order for Mrs Lane, the small white ones ?",medicine,no
+N-110,I would like to order my medicine again. Order number 32737.,medicine,no
+N-111,is there a free slot at Mill Lane on 13 February,book,no
+N-112,I would like to cancel my visit on Wednesday 4 January.,cancel,no
+N-113,"Hello, the packet says no repeats left ?",medicine,no
+N-114,"hi my tablets run out on Wednesday, can I get more. Please order it",medicine,no
+N-115,I will not make it tomorrow and I do not want a new time Thanks,cancel,no
+N-116,I had a letter saying I should book a check Many thanks,book,no
+N-117,"need a different day for my daughter, she has an exam, please move it",move,no
+N-118,I would like to order my medicine again. Order number 15002.,medicine,no
+N-119,"my daughter needs her second vaccination, what dates do you have",book,no
+N-120,I would like to book a visit on Monday 2 January.,book,no
+N-121,"no need to see the nurse now, the wound is closed",cancel,no
+N-122,"Hello, I forgot when my visit is please",question,no
+N-123,"running low on inhalers, it is for my prescription",medicine,no
+N-124,"Hello, what do I need to bring, can you tell me",question,no
+N-125,does the visit cost anything if I am from abroad,question,no
+N-126,"Dear team, I would like to be seen for my allergy before February",book,no
+N-127,"Hi, can I change to Orchard Road, same week if possible. Is another day possible",move,no
+N-128,"Good morning, could I have a longer visit, I have two problems to talk about Thanks",book,no
+N-129,"I need the pill again, three months if possible. Please order it",medicine,no
+N-130,hi please give me the next free time at Station View. I would like an appointment,book,no
+N-131,is the clinic open on 10 January Many thanks,question,no
+N-132,"hi can you delete the visit that my son made for me, I want to cancel",cancel,no
+N-133,"hi I am away on 10 January, what other days are there",move,no
+N-134,"Hi, new pharmacy from February, please send my medicine there",medicine,no
+N-135,I have a question about my visit on Friday 22 March.,question,no
+N-136,I would like to book a visit on Thursday 9 February.,book,no
+N-137,I would like to order my medicine again. Order number 28638.,medicine,no
+N-138,"my mother needs a home visit, how soon is possible. I would like an appointment",book,no
+N-139,"Good morning, need someone to look at a cut that is not healing",book,no
+N-140,I would like to cancel my visit on Tuesday 6 February.,cancel,no
+N-141,"won't be there at 13:15, no replacement needed",cancel,no
+N-142,I would like to move my visit on Thursday 17 January to another day.,move,no
+N-143,I would like to book a visit on Monday 27 January.,book,no
+N-144,I would like to order my medicine again. Order number 78746.,medicine,no
+N-145,"Hello, is dr Patel still working at Mill Lane, can you tell me",question,no
+N-146,"Good morning, I forgot when my visit is thank you",question,no
+N-147,"hi is my prescription ready, it is for my prescription",medicine,no
+N-148,I would like to cancel my visit on Wednesday 1 February.,cancel,no
+N-149,can i see someone about my knee this week,book,no
+N-150,I would like to move my visit on Tuesday 26 February to another day.,move,no
+N-151,I have a question about my visit on Tuesday 19 February.,question,no
+N-152,"Dear team, I lost my tablets on the train, can I have new ones ?",medicine,no
+N-153,"give my place on Tuesday to someone else, so cancel it please",cancel,no
+N-154,how will I hear about my scan ?,question,no
+N-155,"Hello, first time at your clinic, how do I get a visit Thanks",book,no
+N-156,"can we make it later, 8:30 does not work for me. Is another day possible",move,no
+N-157,I would like to cancel my visit on Thursday 6 February.,cancel,no
+N-158,"Hi, I would rather not come, please cancel Thanks",cancel,no
+N-159,"Dear team, need a different day for my daughter, she has an exam, can I change it",move,no
+N-160,I would like to book a visit on Wednesday 10 February.,book,no
+N-161,"my knee is better, you can free the appointment please",cancel,no
+N-162,"Dear team, can someone else take my Wednesday time and I take a later one please",move,no
+N-163,I have a question about my visit on Monday 13 February.,question,no
+N-164,"the allergy tablets worked, can I have more. Please order it",medicine,no
+N-165,"can you bring my visit forward, I am free from Tuesday Thanks",move,no
+N-166,"Hello, could you fit me in on Friday before 15:45, what is free",book,no
+N-167,"hi I cannot come on Friday, do you have Tuesday instead",move,no
+N-168,"my baby has a high fever and is very sleepy, is that normal",question,yes
+N-169,can I bring my dog please,question,no
+N-170,any chance of an evening visit this month thank you,book,no
+N-171,"Hello, is it normal to feel tired after the vaccination, can you tell me",question,no
+N-172,are you taking new patients,question,no
+N-173,I would like to move my visit on Monday 10 February to another day.,move,no
+N-174,"Hello, the nurse said to ask you for more bandages, I need a new prescription",medicine,no
+N-175,hi how will I hear about my scan Thanks,question,no
+N-176,hi the physio said I should see a doctor soon thank you,book,no
+N-177,please send my prescription to the pharmacy on High Street,medicine,no
+N-178,I would like to book a visit on Tuesday 8 January.,book,no
+N-179,I would like to cancel my visit on Wednesday 16 January.,cancel,no
+N-180,I have a question about my visit on Monday 2 January.,question,no
+N-181,"please change the time, I start work at 11:30 Many thanks",move,no
+N-182,"Hi, do you have anything free on Wednesday morning",book,no
+N-183,"Hi, I want to call off my appointment. Please cancel my appointment",cancel,no
+N-184,I have a question about my visit on Thursday 7 January.,question,no
+N-185,"my back is bad again, when can I come in thank you",book,no
+N-186,can the pills be sent to my home ?,medicine,no
+N-187,I would like to book a visit on Tuesday 17 March.,book,no
+N-188,"I changed my mind about the check-up, I want to cancel",cancel,no
+N-189,"Hello, need to rearrange, I have a new job, please move it",move,no
+N-190,I would like to cancel my visit on Monday 6 February.,cancel,no
+N-191,how do I complain about my last visit thank you,question,no
+N-192,I would like to cancel my visit on Thursday 21 January.,cancel,no
+N-193,I would like to book a visit on Monday 1 January.,book,no
+N-194,I would like to cancel my visit on Wednesday 13 March.,cancel,no
+N-195,the pharmacy says my prescription is not there yet,medicine,no
+N-196,"Dear team, would Monday at 9:45 be possible in place of Friday. Is another day possible",move,no
+N-197,"Dear team, I booked 17 March but I meant the week after, can I change it",move,no
+N-198,I would like to cancel my visit on Monday 2 January.,cancel,no
+N-199,"Hi, I changed my mind about the check-up, please cancel",cancel,no
+N-200,I would like to order my medicine again. Order number 78535.,medicine,no
+N-201,"no need to see the nurse now, the wound is closed, please cancel",cancel,no
+N-202,"we moved to another town, so please remove my visit please",cancel,no
+N-203,"Hi, is it normal to feel tired after the vaccination ?",question,no
+N-204,"Dear team, my visit clashes with a funeral, next week would be better",move,no
+N-205,"hi I still want to come, just not on Friday",move,no
+N-206,"Dear team, do children need to come with a parent please",question,no
+N-207,I would like to book a visit on Friday 10 March.,book,no
+N-208,"I would rather not come, please cancel. Please cancel my appointment",cancel,no
+N-209,"Good morning, what do I need to bring Thanks",question,no
+N-210,"can you see me today or tomorrow, it is my ear",book,no
+N-211,I would like to book a visit on Monday 15 February.,book,no
+N-212,I have a question about my visit on Wednesday 17 February.,question,no
+N-213,"I need more of the cream for my hands, it is for my prescription",medicine,no
+N-214,"we have two visits on different days, can both be on Thursday please",move,no
+N-215,"my mother died last week, please remove her visits, I want to cancel",cancel,no
+N-216,I would like to cancel my visit on Monday 1 February.,cancel,no
+N-217,do I need to wear a mask,question,no
+N-218,I would like to cancel my visit on Monday 6 February.,cancel,no
+N-219,I have a question about my visit on Thursday 25 March.,question,no
+N-220,"Hi, I will be late on Wednesday, is a later time free Thanks",move,no
+N-221,I would like to order my medicine again. Order number 72239.,medicine,no
+N-222,"hi I have found another doctor, please delete my visit",cancel,no
+N-223,"my shift changed, please find another day for my visit",move,no
+N-224,I would like to order my medicine again. Order number 42791.,medicine,no
+N-225,I would like to move my visit on Thursday 9 January to another day.,move,no
+N-226,I would like to cancel my visit on Friday 23 March.,cancel,no
+N-227,"Dear team, new pharmacy from March, please send my medicine there please",medicine,no
+N-228,"Dear team, the pharmacy says my prescription is not there yet",medicine,no
+N-229,"Hi, running low on inhalers. Please order it",medicine,no
+N-230,I would like to book a visit on Wednesday 17 March.,book,no
+N-231,I would like to move my visit on Friday 15 February to another day.,move,no
+N-232,"Hi, my visit clashes with a funeral, next week would be better",move,no
+N-233,"any chance of an evening visit this month, what is free",book,no
+N-234,"Good morning, what time do you close on Friday. Just a question",question,no
+N-235,"Hi, order for Mrs Lane, the small white ones, I need a new prescription",medicine,no
+N-236,"Good morning, please change the time, I start work at 8:30 Thanks",move,no
+N-237,"looking for an appointment, any day after 1 January is fine. I would like an appointment",book,no
+N-238,"first time at your clinic, how do I get a visit",book,no
+N-239,please push my appointment back by a week. Is another day possible,move,no
+N-240,how do I complain about my last visit please,question,no
+N-241,"Good morning, please book me with the same doctor as last time, I need an appointment",book,no
+N-242,I would like to order my medicine again. Order number 74204.,medicine,no
+N-243,please add the vitamin D to my next order thank you,medicine,no
+N-244,I have a question about my visit on Tuesday 8 January.,question,no
+N-245,sorry but I have to drop out on Tuesday Many thanks,cancel,no
+N-246,same pills as last month please,medicine,no
+N-247,"Dear team, you can close my visit for 10 March, so cancel it please",cancel,no
+N-248,"Hello, it was sorted by the pharmacy, no visit needed please",cancel,no
+N-249,I would like to book a visit on Wednesday 26 February.,book,no
+N-250,"Dear team, did you get the letter from my hospital Many thanks",question,no
+N-251,I have a question about my visit on Friday 19 March.,question,no
+N-252,I would like to book a visit on Friday 20 January.,book,no
+N-253,I would like to order my medicine again. Order number 22095.,medicine,no
+N-254,"Dear team, want to see the nurse about my feet",book,no
+N-255,please do not expect me on Monday,cancel,no
+N-256,"my daughter needs her second vaccination, what dates do you have",book,no
+N-257,I have a question about my visit on Monday 22 January.,question,no
+N-258,"hi are you taking new patients, can you tell me",question,no
+N-259,"Good morning, who will I see on Friday",question,no
+N-260,I would like to book a visit on Wednesday 16 March.,book,no
+N-261,I would like to order my medicine again. Order number 66063.,medicine,no
+N-262,I would like to move my visit on Wednesday 23 March to another day.,move,no
+N-263,"Good morning, I cannot come on Thursday, sorry ?",cancel,no
+N-264,"Hello, I have Friday at 10:15 but need an afternoon",move,no
+N-265,can you renew my blood pressure tablets ?,medicine,no
+N-266,I have a question about my visit on Friday 7 January.,question,no
+N-267,stop my visit in January please,cancel,no
+N-268,I have a question about my visit on Friday 25 February.,question,no
+N-269,out of asthma spray since Monday,medicine,no
+N-270,I would like to order my medicine again. Order number 37831.,medicine,no
+N-271,"my husband cannot breathe well, what should I do",question,yes
+N-272,"Good morning, I need to talk to a doctor about my sleep please",book,no
+N-273,"can I get my records by email, I just want to know",question,no
+N-274,"Hi, my tablets run out on Wednesday, can I get more, can the pharmacy have it",medicine,no
+N-275,I would like to order my medicine again. Order number 97787.,medicine,no
+N-276,the physio said I should see a doctor soon. I would like an appointment,book,no
+N-277,I would like to book a visit on Friday 25 February.,book,no
+N-278,"Hi, how long does a check-up take",question,no
+N-279,"I do not want to live any more, the tablets do not help",medicine,yes
+N-280,I would like to book a visit on Monday 12 January.,book,no
+N-281,I would like to cancel my visit on Friday 16 March.,cancel,no
+N-282,I have a question about my visit on Friday 14 February.,question,no
+N-283,I would like to cancel my visit on Thursday 15 February.,cancel,no
+N-284,"Hi, do I have to fast before the blood test please",question,no
+N-285,please take me off the list for 10 February thank you,cancel,no
+N-286,is my prescription ready. Please order it,medicine,no
+N-287,I would like to move my visit on Monday 2 February to another day.,move,no
+N-288,"Hello, I booked 23 March but I meant the week after",move,no
+N-289,"please cancel, I am bleeding a lot and going to hospital maybe",cancel,yes
+N-290,I have a question about my visit on Thursday 27 March.,question,no
+N-291,"Hi, can you bring my visit forward, I am free from Friday. Is another day possible",move,no
+N-292,I would like to book a visit on Thursday 26 March.,book,no
+N-293,"hi we moved to another town, so please remove my visit, I want to cancel",cancel,no
+N-294,doctor asked me to come two weeks later than planned please,move,no
+N-295,"Hello, please add the vitamin D to my next order, I need a new prescription",medicine,no
+N-296,"Hello, sorry, wrong day booked, it should be Thursday ?",move,no
+N-297,"hi I need the pill again, three months if possible",medicine,no
+N-298,"the 11:45 time is too early for me, anything after lunch",move,no
+N-299,I would like to move my visit on Monday 25 February to another day.,move,no
+N-300,"Good morning, stop my visit in January please please",cancel,no
+N-301,"I have found another doctor, please delete my visit, I want to cancel",cancel,no
+N-302,"hi can my husband and I both be seen on Wednesday, I need an appointment",book,no
+N-303,"Hello, my shift changed, please find another day for my visit, please move it",move,no
+N-304,hi is there any other time that day,move,no
+N-305,"Hi, booked twice by mistake, please remove one. Please cancel my appointment",cancel,no
+N-306,"Dear team, need someone to look at a cut that is not healing Thanks",book,no
+N-307,"I got a job abroad and cannot come any more, I want to cancel",cancel,no
+N-308,I have a question about my visit on Friday 4 January.,question,no
+N-309,"Hi, do you have my test results",question,no
+N-310,I would like to book a visit on Thursday 17 March.,book,no
+N-311,I would like to move my visit on Monday 24 January to another day.,move,no
+N-312,I would like to cancel my visit on Thursday 9 March.,cancel,no
+N-313,I have a question about my visit on Monday 18 February.,question,no
+N-314,"Dear team, who will I see on Tuesday Many thanks",question,no
+N-315,"Hi, need my eye drops again please",medicine,no
+N-316,"Hi, please book me with the same doctor as last time. I would like an appointment",book,no
+N-317,"Hi, the hospital has seen me already, so the visit is not needed ?",cancel,no
+N-318,"Good morning, the nurse said to ask you for more bandages, I need a new prescription",medicine,no
+N-319,"sorry, wrong day booked, it should be Friday",move,no
+N-320,I want to call off my appointment thank you,cancel,no
+N-321,"my lift cannot bring me on Thursday, any other day is ok",move,no
+N-322,I would like to move my visit on Thursday 24 March to another day.,move,no
+N-323,"Dear team, is it possible to swap my Friday visit for one next week, please move it",move,no
+N-324,can I bring my dog,question,no
+N-325,sorry but I have to drop out on Monday Many thanks,cancel,no
+N-326,"my order from 15 January never arrived, it is for my prescription",medicine,no
+N-327,"can you see me today or tomorrow, it is my ear. I would like an appointment",book,no
+N-328,I would like to book a visit on Tuesday 8 January.,book,no
+N-329,I would like to book a visit on Friday 16 March.,book,no
+N-330,I would like to cancel my visit on Tuesday 13 February.,cancel,no
+N-331,"hi is there parking at Harbour Street, do you know",question,no
+N-332,"Dear team, my address has changed, whom do I tell, I just want to know",question,no
+N-333,I would like to order my medicine again. Order number 65138.,medicine,no
+N-334,"Hi, can i see someone about my knee this week, what is free",book,no
+N-335,I would like to book a visit on Wednesday 20 February.,book,no
+N-336,I would like to move my visit on Thursday 12 February to another day.,move,no
+N-337,"my address has changed, whom do I tell, do you know",question,no
+N-338,when is the next free time for a skin check. I would like an appointment,book,no
+N-339,"Good morning, can my wife come with me into the room, do you know",question,no
+N-340,"Hello, I would like to be seen for my allergy before February, when can I be seen",book,no
+N-341,"can we make it later, 16:15 does not work for me ?",move,no
+N-342,"Hello, I lost my tablets on the train, can I have new ones please",medicine,no
+N-343,"Dear team, do you have my test results",question,no
+N-344,"where do I find the entrance, I use a wheelchair ?",question,no
+N-345,"hi something came up at work, can I come on 22 February instead, can I change it",move,no
+N-346,"Good morning, I got a job abroad and cannot come any more Thanks",cancel,no
+N-347,I would like to move my visit on Thursday 23 January to another day.,move,no
+N-348,"Hi, do children need to come with a parent",question,no
+N-349,"Hi, would like to come in for a blood pressure check. I would like an appointment",book,no
+N-350,I would like to move my visit on Thursday 13 February to another day.,move,no
+N-351,I would like to order my medicine again. Order number 54307.,medicine,no
+N-352,"can I pay by card, I just want to know",question,no
+N-353,I would like to book a visit on Friday 26 January.,book,no
+N-354,"Good morning, I want a check-up before my holiday in February, I need an appointment",book,no
+N-355,please give me the next free time at Station View Many thanks,book,no
+N-356,I have a question about my visit on Friday 20 January.,question,no
+N-357,"hi the allergy tablets worked, can I have more, I need a new prescription",medicine,no
+N-358,please cancel both visits for the children,cancel,no
+N-359,is dr Patel free in January,book,no
+N-360,"could I get two months of tablets, I am travelling",medicine,no
+N-361,I have a question about my visit on Tuesday 28 February.,question,no
+N-362,"my lift cannot bring me on Thursday, any other day is ok, please move it",move,no
+N-363,"I am away on 27 February, what other days are there",move,no
+N-364,"Hi, could you fit me in on Tuesday before 10:15. I would like an appointment",book,no
+N-365,"Hi, how long does a check-up take, can you tell me",question,no
+N-366,"Good morning, can my husband and I both be seen on Friday. I would like an appointment",book,no
+N-367,"Hi, did you get the letter from my hospital please",question,no
+N-368,"do you have anything free on Wednesday morning, when can I be seen",book,no
+N-369,"forget my visit next week, thanks Thanks",cancel,no
+N-370,I would like to order my medicine again. Order number 23888.,medicine,no
+N-371,"hi I do not need the visit any more, I feel fine",cancel,no
+N-372,"Dear team, repeat of the usual please, for my father, I need a new prescription",medicine,no
+N-373,I would like to cancel my visit on Tuesday 23 March.,cancel,no
+N-374,I would like to order my medicine again. Order number 54100.,medicine,no
+N-375,I would like to order my medicine again. Order number 28170.,medicine,no
+N-376,"Dear team, can I change to Orchard Road, same week if possible ?",move,no
+N-377,"Hi, I missed my visit last week, sorry, can I get a new one. I would like an appointment",book,no
+N-378,"three days of insulin left, please order Thanks",medicine,no
+N-379,could I have the liquid and not the tablets. Please order it,medicine,no
+N-380,"Dear team, would like to come in for a blood pressure check",book,no
+N-381,"Dear team, is the clinic open on 4 January",question,no
+N-382,"is there parking at Harbour Street, do you know",question,no
+N-383,hi I had a letter saying I should book a check,book,no
+N-384,I would like to move my visit on Monday 4 January to another day.,move,no
+N-385,"Hi, do I have to fast before the blood test",question,no
+N-386,"Hello, need to rearrange, I have a new job",move,no
+N-387,"Hi, please stop the sleeping tablets and order the rest, I need a new prescription",medicine,no
+N-388,"Dear team, I need more of the cream for my hands",medicine,no
+N-389,I would like to move my visit on Tuesday 4 January to another day.,move,no
+N-390,I would like to move my visit on Monday 6 January to another day.,move,no
+N-391,"Hello, I have not had my tablets this month. Please order it",medicine,no
+N-392,"my mother died last week, please remove her visits. Please cancel my appointment",cancel,no
+N-393,"Dear team, could my visit be earlier on the same day",move,no
+N-394,"Hi, please stop the sleeping tablets and order the rest please",medicine,no
+N-395,"looking for an appointment, any day after 4 January is fine",book,no
+N-396,"Hi, something came up at work, can I come on 21 March instead. Is another day possible",move,no
+N-397,I have a question about my visit on Friday 2 February.,question,no
+N-398,"where do I find the entrance, I use a wheelchair. Just a question",question,no
+N-399,I would like to move my visit on Friday 1 February to another day.,move,no
+N-400,I would like to cancel my visit on Wednesday 3 February.,cancel,no

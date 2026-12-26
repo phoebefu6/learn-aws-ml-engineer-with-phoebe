@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 2 of 6. Run your own training script on SageMaker, use spare machines that AWS can take back, save progress, and stop weak attempts early. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Train it without paying twice - learn aws ml engineer with phoebe">
+<meta property="og:description" content="Session 2 of 6. Run your own training script on SageMaker, use spare machines that AWS can take back, save progress, and stop weak attempts early. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-ml-engineer-with-phoebe/courses/02-train-without-paying-twice.html">
+<!-- social:end -->
+<title>Session 2 · Train it without paying twice - learn aws ml engineer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-ml-engineer-with-phoebe</a> / Session 2 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">ML Engineering on SageMaker with Phoebe · Session 2 of 6</div>
+<h1>Train it without <span class="accent">paying twice</span></h1>
+<p class="sub">AWS rents out spare machines for much less, and takes them back when it needs them. This session shows how to lose three minutes and not the whole night.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Jobs, spare machines, attempts</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">The model for the morning list trains in seconds on your laptop. The next one will not: more clinics, more columns, and many attempts with other settings. So it moves to a machine at AWS. AWS also sells machines that are free at the moment, for much less. The catch: it can take them back at any time, also three minutes before your training is ready.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A training job that survives this. It continues where it stopped, and it ends with exactly the same model.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers training jobs and your own script</span><h2>Rent the machine for an hour, not for a month</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">In SageMaker, you do not start a server and log in. You hand over a <strong>training job</strong>: here is the data, here is the script, take this kind of machine. AWS starts it, runs the script, saves the result and switches the machine off.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A training job. Your data and your script wait in S3. AWS starts a machine, copies both to it, and runs the script. The script writes the model into a folder, and AWS copies it back to S3. Then the machine is gone, and you stop paying.">
+<defs><filter id="saSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="13" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="saAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.saH{font:800 13px Inter,sans-serif;fill:#1B2038}.saS{font:400 12px Inter,sans-serif;fill:#1B2038}.saA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#saSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="60" width="190" height="72" rx="10" fill="#FFFFFF"/><rect x="30" y="182" width="190" height="72" rx="10" fill="#FFFFFF"/><rect x="330" y="44" width="290" height="226" rx="10" fill="#F0F3FC" stroke-dasharray="7 6"/><rect x="352" y="84" width="246" height="42" rx="10" fill="#C3CCEA"/><rect x="352" y="146" width="246" height="42" rx="10" fill="#FFFFFF"/><rect x="352" y="208" width="246" height="42" rx="10" fill="#86DDB8"/><rect x="720" y="120" width="130" height="72" rx="10" fill="#86DDB8"/><path d="M224 96 C270 96 300 100 346 104" marker-end="url(#saAr)"/><path d="M224 216 C270 210 300 176 346 168" marker-end="url(#saAr)"/><path d="M602 229 C650 226 680 190 714 164" marker-end="url(#saAr)"/></g>
+<text class="saH" x="46" y="92">Rows in S3</text><text class="saS" x="46" y="114">your prepared data</text><text class="saH" x="46" y="214">train.py</text><text class="saS" x="46" y="236">your own script</text><text class="saA" x="346" y="32">A MACHINE, FOR 60 MINUTES</text><text class="saS" x="366" y="110">/opt/ml/input/data/train</text><text class="saS" x="366" y="172">python train.py</text><text class="saS" x="366" y="234">/opt/ml/model</text><text class="saH" x="736" y="152">Model in S3</text><text class="saS" x="736" y="174">one file</text><text class="saS" x="652" y="262">Then the machine is gone.</text></svg><figcaption>🔍 Click to zoom - a training job: the machine only lives as long as the work</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>What your script has to know<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><ol><li><strong>Where the data is.</strong> AWS puts it into a folder below <code>/opt/ml/input/data</code>.</li><li><strong>Where the model goes.</strong> All that you write to <code>/opt/ml/model</code> is packed into one file and copied to S3.</li><li><strong>Where progress is saved.</strong> The usual folder is <code>/opt/ml/checkpoints</code>. AWS copies it to S3 while the script runs.</li><li><strong>What to print.</strong> Print the error after each round. AWS can read it from the log, and other tools need it.</li></ol><p>So your script only reads and writes folders. This means that you can test it on your laptop first.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Three ways to bring your code<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Way</th><th>You bring</th><th>When</th></tr><tr><td><strong>Built-in algorithm</strong></td><td>Only data and settings</td><td>XGBoost and others, on tables. Try this first</td></tr><tr><td><strong>Script mode</strong></td><td>Your own <code>train.py</code>, in AWS's container</td><td>You need your own steps, but common libraries</td></tr><tr><td><strong>Your own container</strong></td><td>Everything</td><td>A library that AWS does not have, or strict company rules</td></tr></table><p>Each step down gives you more freedom and more to look after. For most tables, the first row is enough. The AWS lab uses it.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>The same job in Python<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ SageMaker Python SDK, version 3</span>from sagemaker.train import ModelTrainer
+from sagemaker.train.configs import (CheckpointConfig, Compute, InputData,
+                                     SourceCode, StoppingCondition)
+
+trainer = ModelTrainer(
+    training_image=IMAGE,
+    role=ROLE,
+    source_code=SourceCode(source_dir="source", entry_script="train.py"),
+    compute=Compute(instance_type="ml.m5.large", instance_count=1,
+                    enable_managed_spot_training=True),
+    stopping_condition=StoppingCondition(max_runtime_in_seconds=7200,
+                                         max_wait_time_in_seconds=21600),
+    checkpoint_config=CheckpointConfig(s3_uri="s3://YOUR-BUCKET/saved/"),
+)
+trainer.train(input_data_config=[
+    InputData(channel_name="train", data_source="s3://YOUR-BUCKET/rows/")])</div><p>Version 3 of the library has <code>ModelTrainer</code>. Older guides use <code>Estimator</code>, and the exam may still show both. The names are from the library's code of December 2026. This example has not been run.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>When one machine is not enough<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>If the <strong>data</strong> is too large, each machine takes a part of it, and they compare notes after each step. This is <strong>data parallel</strong> training. If the <strong>model</strong> is too large for one machine, you cut the model into pieces. This is <strong>model parallel</strong> training. Both cost time for talking to each other, so first try one bigger machine.</p><p>If you start many short jobs one after the other, a <strong>warm pool</strong> keeps the machine ready between them. You pay for this time too.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers spare machines and saved progress</span><h2>Cheap, until somebody else needs it</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">AWS calls it <strong>managed spot training</strong>. It says that you can save up to 90%. In return, the machine may disappear. AWS then looks for another one and starts your script again, <strong>from the first line</strong>.</p>
+<p><strong>Try it.</strong> The training needs 100 minutes. What is left of it when AWS takes the machine back?</p>
+<div class="lp-box" id="spare-lab"></div>
+<figure class="zoomable"><svg viewBox="0 0 880 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The first machine works for 43 minutes and saves every five minutes. Then AWS takes it back. The second machine loads what was saved at minute 40 and works from minute 41 to 60. Only three minutes are done twice.">
+<defs><filter id="sbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="23" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="sbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.sbH{font:800 13px Inter,sans-serif;fill:#1B2038}.sbS{font:400 12px Inter,sans-serif;fill:#1B2038}.sbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#sbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="70" width="473" height="56" rx="10" fill="#C3CCEA"/><path d="M95 118 L95 134" stroke="#0F5E43" stroke-width="4"/><path d="M150 118 L150 134" stroke="#0F5E43" stroke-width="4"/><path d="M205 118 L205 134" stroke="#0F5E43" stroke-width="4"/><path d="M260 118 L260 134" stroke="#0F5E43" stroke-width="4"/><path d="M315 118 L315 134" stroke="#0F5E43" stroke-width="4"/><path d="M370 118 L370 134" stroke="#0F5E43" stroke-width="4"/><path d="M425 118 L425 134" stroke="#0F5E43" stroke-width="4"/><path d="M480 118 L480 134" stroke="#0F5E43" stroke-width="4"/><path d="M480 70 L513 70 L513 126 L480 126" fill="#FBFCFF" stroke-dasharray="7 6"/><path d="M513 48 L513 150" stroke="#1B2038" stroke-width="4"/><rect x="480" y="236" width="220" height="56" rx="10" fill="#86DDB8"/><path d="M480 138 L480 164" marker-end="url(#sbAr)"/><rect x="385" y="168" width="190" height="40" rx="10" fill="#E6F8F0"/><path d="M520 212 L520 232" marker-end="url(#sbAr)"/></g>
+<text class="sbA" x="40" y="54">FIRST MACHINE</text><text class="sbS" x="54" y="103">minute 1 to 43</text><text class="sbH" x="528" y="66">Taken back</text><text class="sbS" x="528" y="86">in minute 43</text><text class="sbS" x="528" y="112">41 to 43 are lost</text><text class="sbS" x="40" y="152">Green marks: saved every 5 minutes</text><text class="sbS" x="401" y="193">minute, weights, luck</text><text class="sbA" x="40" y="268">SECOND MACHINE</text><text class="sbS" x="496" y="269">minute 41 to 60</text><text class="sbS" x="40" y="322">Together 63 minutes of work, and exactly the same model as in 60 minutes without a break.</text></svg><figcaption>🔍 Click to zoom - from the drill: taken back in minute 43, continued from minute 40</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Three things to save<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Save</th><th>If you forget it</th></tr><tr><td><strong>The model so far</strong></td><td>You start from zero</td></tr><tr><td><strong>The minute</strong></td><td>The new machine does not know that 40 minutes are done, and trains too long</td></tr><tr><td><strong>Where the random numbers are</strong></td><td>The training sees other patients than planned. You get a different model, and you cannot explain why</td></tr></table><p>The third one is easy to miss, because nothing breaks. In the drill, the new model has another fingerprint. Its list is different too: 38 of 100 and not 45. With other random numbers it could also be better. The point is that nobody can repeat it.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Save it safely<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>The machine can disappear while you write a file. Then the newest file is only half there. So write to a temporary name, and rename it when it is complete. And when you load, be ready to skip a broken file.</p><p>Save often if saving is quick. If it takes minutes, because the model is huge, find a balance.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The time limits<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>You set two. <code>MaxRuntimeInSeconds</code> is for the training. <code>MaxWaitTimeInSeconds</code> is for the training <strong>and</strong> the waiting for a machine, so it must be larger. If it ends, the job stops without a result. AWS does not change to a normal machine by itself. If the model must be ready on Monday, plan this yourself.</p><p>A built-in algorithm that cannot save its progress may wait for one hour at most.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>What you pay<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>AWS shows two numbers for each job: the seconds that you trained, and the seconds that you pay for. The rest is what you saved:</p><p><code>(1 - billable seconds / training seconds) x 100</code></p><p>Time that was lost in the first hour of a machine is not counted in either number. So an early interruption costs you time, and less money than you may think. How much a machine really saves changes with the day and the region, so look at your own job. You do this in the AWS lab.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers many attempts, and an early end for weak ones</span><h2>Stop throwing good hours after bad ones</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">How deep should the trees be? How fast should the model learn? Nobody knows before trying. SageMaker can try settings for you. This is called <strong>automatic model tuning</strong>. Each attempt is a training job, and you pay for each one.</p>
+<details class="card" open><summary><span class="mode live">Live</span>Four ways to choose the next attempt<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Way</th><th>How it chooses</th></tr><tr><td><strong>Grid</strong></td><td>Tries every combination. Fine for a handful</td></tr><tr><td><strong>Random</strong></td><td>Tries by chance. All attempts can run at the same time</td></tr><tr><td><strong>Bayesian</strong></td><td>Learns from the attempts that are ready. Good if each one is expensive</td></tr><tr><td><strong>Hyperband</strong></td><td>Starts many, and gives more time only to the good ones</td></tr></table><p>Give the search a limit for the number of attempts, before you start it.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The rule for weak attempts<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>With early stopping, SageMaker compares each attempt with the earlier ones, after every round. For each earlier attempt, it takes the average until this round. If your attempt is now worse than the middle one of these averages, it stops.</p><p>In the drill, twelve attempts need 431 minutes and not 480. That is only 10% less. And the rule stops attempt 9 in minute 5. It learns slowly, and in the end it would have been the best.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>So is the rule bad?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>No, but it is a trade. You lose a slow starter now and then, and you can try more attempts in the same time. If you test a slow learning rate on purpose, switch the rule off, or give each attempt more rounds before it is judged.</p><p>The gain here is small: an error of 0.393, not 0.404. Before you pay for more attempts, ask if reception would notice.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Go deeper<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-ensemble-methods-with-phoebe/">Ensemble Methods ↗</a> explains how XGBoost learns, and what its settings do. <a href="https://phoebefu6.github.io/learn-dataops-with-phoebe/">DataOps ↗</a> shows how to keep a record of all attempts. On AWS, SageMaker has a managed MLflow for this. The small server costs $0.60 an hour, also while nobody uses it.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Ask what the deadline is.</strong> Spare machines are right for a training that runs each night and may be late. If the director needs the model tomorrow at nine, pay the full price. On a small machine, the difference is a few cents, and a missed meeting costs more.</p></div></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Survive the interruption</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">The training needs 60 minutes. In minute 43, the machine is gone. Write the part that saves, loads and continues, until the fingerprint of the model is the same as without an interruption. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="2" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> In <code>drill.py</code>, read <code>Machine</code>, <code>one_minute</code> and the two functions for luck. Which three things does the next machine need?</p></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-02
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> Begin with <code>save</code> and <code>load</code>. <code>train</code> is the important one. Load first, and then decide from which minute to go on.</p><div class="prompt-box good"><span class="label">★ The five functions</span>save(folder, state)                  complete, or not there at all
+load(folder)                         the newest one that you can read
+train(rows, folder, machine, ...)    continue, and end with the same model
+saved(job)                           what the spare machine saved, in percent
+stops_at(errors, earlier)            when to give up a weak attempt</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Compare the fingerprints in the third column. Which way is slow, and which one is wrong?</p><div class="prompt-box good"><span class="label">★ What you should see</span>the machine is taken back in minute 43     minutes      model  found/calls
+it never happens                                60   a1c82c29       45/100
+start again from the beginning                 103   a1c82c29       45/100
+continue, but the random numbers restart        63   722cd775       38/100
+continue from everything you saved              63   a1c82c29       45/100
+
+twelve attempts of 40 minutes: 480 minutes. With the rule: 431
+stopped early: 5 (minute 30), 9 (minute 5), 12 (minute 36)
+best with the rule: attempt 8, error 0.404. Best of all: attempt 9, error 0.393
+
+invented bill: worked 3600 s, paid for 1260 s. Saved: 65%</div></div><div class="step"><p><strong>Tell the customer (3 min).</strong> Out loud, in under a minute: they want to know why their data scientist's jobs sometimes start again from zero. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "You use the cheap machines, and that is fine. But the script does not save anything, so each interruption costs all the work so far. We now save every five minutes: the model, the minute and the place in the random numbers. In our test, the machine was gone in minute 43. We lost three minutes, and the model is the same, down to the last digit."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def save(folder: Path, state: dict) -&gt; None:
+    """Save `state` as JSON in folder/minute-NNN.json, for example minute-040.json. state["minute"] is the number.
+
+    The machine can disappear while you write. So write to a file with another ending first (.part), and give it
+    the right name only when it is complete. os.replace(old, new) does this in one step.
+    """
+    part = folder / f"minute-{state['minute']:03d}.part"
+    part.write_text(json.dumps(state))
+    os.replace(part, part.with_suffix(".json"))
+
+
+def load(folder: Path) -&gt; dict | None:
+    """The newest state that you can read, or None. Skip a minute-*.json file that is broken, and use the one before.
+
+    json.loads raises ValueError if the text is broken.
+    """
+    for path in sorted(folder.glob("minute-*.json"), reverse=True):
+        try:
+            return json.loads(path.read_text())
+        except ValueError:
+            continue
+    return None
+
+
+def train(rows: list[dict], folder: Path, machine: Machine, minutes: int = MINUTES, every: int = 5) -&gt; dict:
+    """Train until `minutes`, and return the weights. If the folder has a saved state, continue from there.
+
+    For each minute that is still missing: call machine.work(), then one_minute(weights, rows, luck). Save after every
+    `every` minutes. machine.work() can raise TakenBack. Do not catch it: a real machine is simply gone.
+
+    A state has three things: "minute", "weights" and "luck" (use luck_out and luck_in). A new training starts with
+    minute 0, no weights and random.Random(SEED).
+    """
+    luck = random.Random(SEED)
+    state = load(folder) or {"minute": 0, "weights": {}, "luck": luck_out(luck)}
+    weights = state["weights"]
+    luck_in(luck, state["luck"])
+    for minute in range(state["minute"] + 1, minutes + 1):
+        machine.work()
+        one_minute(weights, rows, luck)
+        if minute % every == 0:
+            save(folder, {"minute": minute, "weights": weights, "luck": luck_out(luck)})
+    return weights
+
+
+def saved(job: dict) -&gt; float:
+    """What a spare machine saved, in percent. `job` is what AWS tells you about a finished job.
+
+    AWS's own formula: (1 - BillableTimeInSeconds / TrainingTimeInSeconds) x 100
+    """
+    return (1 - job["BillableTimeInSeconds"] / job["TrainingTimeInSeconds"]) * 100
+
+
+def stops_at(errors: list[float], earlier: list[list[float]], first: int = 5) -&gt; int | None:
+    """The minute in which to give up this attempt, or None. Lower errors are better.
+
+    This is SageMaker's rule. From minute `first` on (this limit is ours), after each minute: take the average of each earlier attempt from its first minute until
+    this one. Take the median of these averages. If the error of this attempt is now worse than the median, stop.
+    An earlier attempt that was stopped has fewer minutes: use the ones it has. The first attempt has nothing to
+    compare with, so it never stops.
+    """
+    for minute, error in enumerate(errors, 1):
+        if minute &gt;= first and earlier and error &gt; median(mean(other[:minute]) for other in earlier):
+            return minute
+    return None
+
+
+# ---- given: the report ----
+def name(weights: dict) -&gt; str:
+    """A short fingerprint. Two models with the same fingerprint are the same model."""
+    return hashlib.sha256(json.dumps(weights, sort_keys=True).encode()).hexdigest()[:8]
+
+
+def found(weights: dict, rows: list[dict]) -&gt; int:
+    """June: five calls on each of 20 mornings. How many of these 100 patients would really not come?"""
+    days = defaultdict(list)
+    for row in rows:
+        days[row["day"]].append(row)
+    score = lambda row: sum(weights.get(f"{column}={row[column]}", 0.0) for column in ("ahead", "missed", "moved"))
+    return sum(row["came"] == "no" for day in days.values() for row in sorted(day, key=lambda r: (-score(r), r["visit"]))[:5])
+
+
+def interrupted(rows: list[dict], forget: str = "") -&gt; tuple[dict, int]:
+    """The machine is gone after 43 minutes. Then a second machine finishes the work. (weights, minutes worked)"""
+    with tempfile.TemporaryDirectory() as box:
+        folder, first, second = Path(box), Machine(43), Machine()
+        try:
+            train(rows, folder, first)
+        except TakenBack:
+            pass
+        if forget:
+            for path in folder.glob("*.json"):
+                state = json.loads(path.read_text())
+                state.update({"luck": {"luck": luck_out(random.Random(SEED))}, "all": {"minute": 0, "weights": {}, "luck": luck_out(random.Random(SEED))}}[forget])
+                path.write_text(json.dumps(state))
+        return train(rows, folder, second), first.worked + second.worked</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: how often?<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Change <code>every</code> to 1, 10 and 30, and look at the minutes. Then imagine that saving takes two minutes, because the model has 20 GB. What is the best number now, if a machine lives three hours on average? Write a small function that tries some values.</p><p>What else can change the model, although you saved the luck? Think of another version of a library, and of two machines that share the work.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 3</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Ask for a training script that can continue. Does it save the random numbers? Does it write to a temporary file first?</li><li><strong>Find one long job at work</strong>, of any kind. If it is stopped after 80%, what happens the next time? Write down the three things that it would have to save.</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 2 in your passport.</p><div class="quiz-q" data-answer="1"><p class="qtext">1 · A training on spare machines is taken back twice. AWS starts the script again. What decides if the work continues or begins again?</p><button class="qopt" type="button">A · The kind of machine</button><button class="qopt" type="button">B · Whether your script saves its progress and loads it at the start</button><button class="qopt" type="button">C · The number of rows</button><button class="qopt" type="button">D · The name of the job</button><p class="qwhy">AWS copies the saved files back to the new machine. But your script has to look for them.</p></div><div class="quiz-q" data-answer="2"><p class="qtext">2 · You save the model and the minute, but not the state of the random numbers. What happens after an interruption?</p><button class="qopt" type="button">A · The job stops with an error</button><button class="qopt" type="button">B · It starts again from zero</button><button class="qopt" type="button">C · It finishes, but with another model than without the interruption</button><button class="qopt" type="button">D · Nothing, it is the same</button><p class="qwhy">The training goes on with other patients. No error appears, so only a comparison finds it.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">3 · A job may run for 2 hours, and the maximum wait is 2 hours and 5 minutes. On spare machines, what is the risk?</p><button class="qopt" type="button">A · Little time for waiting, so the job may end without a model</button><button class="qopt" type="button">B · AWS changes to a normal machine, which is expensive</button><button class="qopt" type="button">C · The model becomes too large</button><button class="qopt" type="button">D · There is no risk</button><p class="qwhy">The second limit counts training and waiting together. AWS does not change to a normal machine by itself.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: managed spot training, checkpoints</span><span class="note">How interruptions work, both time limits, the formula for savings; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: automatic model tuning, early stopping</span><span class="note">Four ways to search, the rule with the median; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker Python SDK, version 3, source code</span><span class="note">Names in the example; read 2026-12-26. Not run</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Certified Machine Learning Engineer - Associate exam guide, MLA-C02</span><span class="note">Domain 2 and domain 4 in part: training, tuning, cost</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Training on several machines, GPUs</span><span class="note">Explained in one card, not practised</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The attempts and the bill are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 2 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>A job, not a server</b><span>The machine lives as long as the work.</span></div><div class="cheat-item"><b>Folders only</b><span>Read here, write there. Test it on your laptop.</span></div><div class="cheat-item"><b>Save three things</b><span>The model, the minute, the luck.</span></div><div class="cheat-item"><b>Rename at the end</b><span>A half-written file must not look new.</span></div><div class="cheat-item"><b>Two limits</b><span>The wait includes the training.</span></div><div class="cheat-item"><b>Stop weak ones</b><span>And accept that you lose a slow starter.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>May this model go live? The new model finds more patients than the old one. But at one clinic, it finds fewer. Next, you write the check that notices this before reception does.</p></div>
+<footer class="pagefoot"><span>Session 2 of 6 · learn-aws-ml-engineer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="01-only-what-you-knew.html">← Prev: Only what you knew that day</a> &nbsp;·&nbsp; <a href="03-may-this-model-go-live.html">Next: May this model go live? →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

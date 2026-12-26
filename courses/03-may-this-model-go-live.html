@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 3 of 6. Compare a new model with the live one, check every group of patients, know when there are too few to decide, and use the SageMaker Model Registry and Pipelines. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="May this model go live? - learn aws ml engineer with phoebe">
+<meta property="og:description" content="Session 3 of 6. Compare a new model with the live one, check every group of patients, know when there are too few to decide, and use the SageMaker Model Registry and Pipelines. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-ml-engineer-with-phoebe/courses/03-may-this-model-go-live.html">
+<!-- social:end -->
+<title>Session 3 · May this model go live? - learn aws ml engineer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-ml-engineer-with-phoebe</a> / Session 3 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">ML Engineering on SageMaker with Phoebe · Session 3 of 6</div>
+<h1>May this model <span class="accent">go live?</span></h1>
+<p class="sub">The new model is better in total, and worse for one clinic. This session shows how to notice, how to know if it is luck, and how to write down who decided.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Compare, approve, repeat</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Version 7 of the model is ready. Over 60 mornings, it finds 151 patients who would stay away. The live version finds 139. Everybody is happy, and somebody already writes the announcement. Then a receptionist at Harbour Street asks: does it also find more of our patients? It finds fewer.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> A check that says yes, no or &quot;a person must look at this&quot;, and gives its reason in one line.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers comparing two models fairly</span><h2>Look at the patients where they disagree</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Both versions make a list for the same 60 mornings. Most patients are on both lists, or on none. These tell you nothing about who is better. So look only at patients who stayed away and were on <strong>one</strong> of the two lists.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Differences between version 7 and the live version 6. All together, version 7 lost 52 patients and won 64. At Mill Lane it lost 15 and won 27, at Station View it lost 9 and won 24. At Harbour Street it lost 26 and won only 10.">
+<defs><filter id="gaSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="17" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="gaAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.gaH{font:800 13px Inter,sans-serif;fill:#1B2038}.gaS{font:400 12px Inter,sans-serif;fill:#1B2038}.gaA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#gaSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="210" y="64" width="218" height="20" rx="5" fill="#C3CCEA"/><rect x="210" y="88" width="269" height="20" rx="5" fill="#86DDB8"/><rect x="210" y="128" width="63" height="20" rx="5" fill="#C3CCEA"/><rect x="210" y="152" width="113" height="20" rx="5" fill="#86DDB8"/><rect x="210" y="192" width="38" height="20" rx="5" fill="#C3CCEA"/><rect x="210" y="216" width="101" height="20" rx="5" fill="#86DDB8"/><rect x="210" y="256" width="109" height="20" rx="5" fill="#C3CCEA"/><rect x="210" y="280" width="42" height="20" rx="5" fill="#86DDB8"/><rect x="24" y="245" width="560" height="72" rx="10" fill="none" stroke-dasharray="7 6"/></g>
+<text class="gaH" x="40" y="90">All together</text><text class="gaH" x="40" y="154">Mill Lane</text><text class="gaH" x="40" y="218">Station View</text><text class="gaH" x="40" y="282">Harbour Street</text><text class="gaS" x="436.4" y="79">52 lost</text><text class="gaS" x="486.8" y="103">64 won</text><text class="gaS" x="281.0" y="143">15 lost</text><text class="gaS" x="331.4" y="167">27 won</text><text class="gaS" x="255.8" y="207">9 lost</text><text class="gaS" x="318.8" y="231">24 won</text><text class="gaS" x="327.2" y="271">26 lost</text><text class="gaS" x="260.0" y="295">10 won</text><text class="gaA" x="40" y="40">VERSION 7 AGAINST VERSION 6</text><text class="gaH" x="610" y="276">The total hides this</text><text class="gaS" x="610" y="298">Harbour Street is worse off</text></svg><figcaption>🔍 Click to zoom - from the drill: patients that only one of the two lists had</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Is it luck?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>If both versions were equally good, each difference would be like a coin. At Harbour Street, version 7 lost 26 times and won 10 times. How often does a fair coin do this, or worse? In about 6 of 1,000 tries. So it is probably not luck.</p><p>With 6 lost and 3 won, the share is about the same. But a coin does this in one of four tries. The share alone is not enough. You also need the number.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Check groups, not only the total<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Which groups? The clinic is the obvious one. Also ask for age, language, and how a patient books. Choose the groups <strong>before</strong> you see the result, with somebody who knows the patients.</p><p>If you check many groups, one of them looks bad by luck. With four clinics and a limit of 5%, a version that is just as good is stopped in up to one of six tries. This is a reason to look again, not a reason to stop checking.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Too few to know<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Orchard Road is small. In 60 mornings, there are only 4 or 5 differences. The check cannot say &quot;fine&quot;, and it cannot say &quot;worse&quot;. Then it should say exactly this. &quot;No problem found&quot; sounds like &quot;there is no problem&quot;, and this is how small groups get hurt.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Why is version 7 worse there?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>In this example, it uses a new column: visits missed in the last 30 days. Harbour Street types in its results once a month. So for most of the month, this column is empty there. You know this trap from session 1. A check for each clinic finds it even if nobody remembers the paper lists.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers versions, approval and the registry</span><h2>Write down who said yes</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Six weeks later, somebody asks: which model made the list of 3 March, and who allowed it? If the answer is a file with the name <code>model_final_2</code>, you have a problem.</p>
+<p><strong>Try it.</strong> Two new versions wait. One is bad for Harbour Street, and one is just as good as the old one. Which check stops the first and lets the second one go?</p>
+<div class="lp-box" id="gate-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>SageMaker Model Registry<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Each problem gets a <strong>group</strong>, and each trained model becomes a <strong>version</strong> in it. A version has a status:</p><table class="clean"><tr><th>Status</th><th>What it means</th></tr><tr><td><strong><code>PendingManualApproval</code></strong></td><td>Nobody has decided yet</td></tr><tr><td><strong><code>Approved</code></strong></td><td>May go live. This change can start the release</td></tr><tr><td><strong><code>Rejected</code></strong></td><td>May not go live. It stays in the list, with the reason</td></tr></table><p>Keep with it: which rows it learned from, the results for each group, and the version of the code.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Going back is part of the plan<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Before you release version 8, write down how to go back to version 6, and try it once. The registry helps, because the old version is still there. But check the columns too: if the morning list no longer calculates a column that version 6 needs, you cannot go back.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Say yes from the command line<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Approve with a reason</span>aws sagemaker update-model-package \
+  --model-package-arn VERSION-8-ARN \
+  --model-approval-status Approved \
+  --approval-description "J. Sousa: Orchard Road has 4 differences, watch it for 4 weeks"</div><p>The person who trained the model should not be the only one who can approve it. In AWS, you can give this right to another role. This command has not been run. You do it for real in the AWS lab.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>A page for the people who ask later<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A <strong>model card</strong> says in plain words what the model is for, what it is not for, which data it learned from, and where it is weak. SageMaker has a form for it. Any text file is fine too, if people can find it. &quot;Weak for Orchard Road, too few visits&quot; is the kind of sentence that belongs there.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers pipelines and a careful start</span><h2>The same steps, every time</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">You have done all this by hand once. Next month, somebody is in a hurry and forgets the check. So put the steps into a <strong>pipeline</strong>. It runs them in the same order, and stops when one of them says no.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pipeline in five steps: prepare the rows, train, compare with the live model, write the result into the registry, and only then release. After the comparison there are three ways: rejected, a person decides, or approved.">
+<defs><filter id="gbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="31" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="gbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.gbH{font:800 13px Inter,sans-serif;fill:#1B2038}.gbS{font:400 12px Inter,sans-serif;fill:#1B2038}.gbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#gbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="50" width="130" height="66" rx="10" fill="#FFFFFF"/><rect x="194" y="50" width="130" height="66" rx="10" fill="#FFFFFF"/><rect x="364" y="50" width="150" height="66" rx="10" fill="#C3CCEA"/><rect x="600" y="24" width="240" height="46" rx="10" fill="#E6F8F0"/><rect x="600" y="96" width="240" height="46" rx="10" fill="#F0F3FC"/><rect x="600" y="168" width="240" height="46" rx="10" fill="#86DDB8"/><rect x="600" y="240" width="240" height="46" rx="10" fill="#FFFFFF"/><path d="M158 83 L188 83" marker-end="url(#gbAr)"/><path d="M328 83 L358 83" marker-end="url(#gbAr)"/><path d="M518 74 L594 50" marker-end="url(#gbAr)"/><path d="M518 88 L594 116" marker-end="url(#gbAr)"/><path d="M500 120 C520 160 560 184 594 190" marker-end="url(#gbAr)"/><path d="M720 218 L720 234" marker-end="url(#gbAr)"/></g>
+<text class="gbH" x="40" y="78">Prepare</text><text class="gbS" x="40" y="98">honest rows</text><text class="gbH" x="210" y="78">Train</text><text class="gbS" x="210" y="98">one job</text><text class="gbH" x="380" y="78">Compare</text><text class="gbS" x="380" y="98">with the live one</text><text class="gbS" x="616" y="52">Rejected: a clinic is worse</text><text class="gbS" x="616" y="124">Pending: a person decides</text><text class="gbS" x="616" y="196">Approved: nothing is worse</text><text class="gbS" x="616" y="268">Release, a small part first</text><text class="gbS" x="24" y="196">The registry keeps every version, also the rejected ones,</text><text class="gbS" x="24" y="216">with its data, its result and the name of the person who said yes.</text></svg><figcaption>🔍 Click to zoom - the same five steps every time, and one of them can say no</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>SageMaker Pipelines<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Step</th><th>What it does here</th></tr><tr><td><strong>Processing</strong></td><td>Builds the honest rows, and later compares the two versions</td></tr><tr><td><strong>Training</strong></td><td>The job from session 2</td></tr><tr><td><strong>Condition</strong></td><td>Goes on only if the result is good enough</td></tr><tr><td><strong>Register</strong></td><td>Writes the version into the registry, with its status</td></tr><tr><td><strong>Fail</strong></td><td>Ends the run with a message that a person can read</td></tr></table><p>Steps that did not change can use their old result again. This is called caching, and it is off until you switch it on.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>First beside the old one<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>An approved model can still surprise you. There are two careful ways to start:</p><ul><li><strong>Shadow test.</strong> The new version gets the same questions, but nobody sees its answers. You compare them later. Nobody is at risk.</li><li><strong>A few first.</strong> Some of the questions go to the new version, and an alarm watches. In SageMaker, this works for models that are always on. AWS allows up to half for this first step.</li></ul><p>For a morning list, it is simpler: make both lists for two weeks, and use only the old one.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Go deeper<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p><a href="https://phoebefu6.github.io/learn-ml-production-with-phoebe/">ML in Production ↗</a>, session 3, compares ways to start a new model. <a href="https://phoebefu6.github.io/learn-aws-release-with-phoebe/">Run It and Release It ↗</a>, session 3, calculates how many users you need before a small test finds a fault. <a href="https://phoebefu6.github.io/learn-dataops-with-phoebe/">DataOps ↗</a>, session B5, does versions with open-source tools.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Ask the group that loses.</strong> Before you say no to version 7, call Harbour Street. Perhaps they can type in their results every week from now on. Then the column is no longer empty, and the model gets better for everybody. The check found a problem in the paper process, not only in the model.</p></div></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Write the check that can say no</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">Three versions of the model gave a score to 2,580 visits. Version 6 is live. Decide about 7 and 8, for each clinic, with a reason. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="3" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open <code>starter/session-03/scores.csv</code>. Take one day at Harbour Street and compare the columns <code>v6</code> and <code>v7</code> for patients who did not come. What do you notice?</p></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-03
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> The five calls each morning are for all clinics together. So first make the whole list, and look at one clinic later.</p><div class="prompt-box good"><span class="label">★ The five functions</span>on_list(rows, version)     the five highest scores of each day
+only_one(rows, old, new)   lost and won, only for patients who stayed away
+luck(lost, won)            how often would a coin do this?
+verdict(lost, won)         worse, too few, or ok
+decide(verdicts)           what the registry gets</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. Version 7 wins in total. Why is it rejected? And why does version 8 not go live by itself?</p><div class="prompt-box good"><span class="label">★ What you should see</span>v7 against v6            missed  v6 found  v7 found  lost  won  by luck  verdict
+  all                       439       139       151    52   64    88.6%  ok
+  Harbour Street            130        40        24    26   10     0.6%  worse
+  Mill Lane                 173        60        72    15   27    97.8%  ok
+  Orchard Road               29        11        12     2    3    81.2%  too few
+  Station View              107        28        43     9   24    99.8%  ok
+  registry: Rejected
+
+v8 against v6            missed  v6 found  v8 found  lost  won  by luck  verdict
+  all                       439       139       162    43   66    98.9%  ok
+  Harbour Street            130        40        52     6   18    99.7%  ok
+  Mill Lane                 173        60        62    23   25    66.7%  ok
+  Orchard Road               29        11         9     3    1    31.2%  too few
+  Station View              107        28        39    11   22    98.2%  ok
+  registry: PendingManualApproval</div></div><div class="step"><p><strong>Tell the customer (3 min).</strong> Out loud, in under a minute: the director has already announced version 7. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "Version 7 finds more patients in total, but fewer at Harbour Street: 26 lost and 10 won, and that is hardly luck. It needs results that Harbour Street types in only once a month. Version 8 does not have this problem. It is better or equal everywhere, but at Orchard Road we have only four cases, so I cannot promise anything there. I suggest that we take version 8, and look at Orchard Road again after four weeks. I need your yes for that."</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def on_list(rows: list[dict], version: str, calls: int = 5) -&gt; set[str]:
+    """The visits that this version puts on the morning lists: for each day, the `calls` visits with the highest score."""
+    days = defaultdict(list)
+    for row in rows:
+        days[row["day"]].append(row)
+    return {row["visit"] for day in days.values() for row in sorted(day, key=lambda row: -row[version])[:calls]}
+
+
+def only_one(rows: list[dict], old: set[str], new: set[str]) -&gt; tuple[int, int]:
+    """Look only at patients who did not come (row["came"] is "no"). Where do the two versions differ?
+
+    (how many only the old list had, how many only the new list had)
+    """
+    missed = {row["visit"] for row in rows if row["came"] == "no"}
+    return len(missed &amp; old - new), len(missed &amp; new - old)
+
+
+def luck(lost: int, won: int) -&gt; float:
+    """If both versions were equally good, each difference would be like a coin: lost or won.
+
+    How often would a fair coin give `lost` or more on the bad side, in lost + won throws? comb(n, k) counts the ways to
+    get k in n throws, and there are 2 ** n results in all. Example: luck(3, 0) is 1/8.
+    """
+    throws = lost + won
+    return sum(comb(throws, k) for k in range(lost, throws + 1)) / 2 ** throws
+
+
+def verdict(lost: int, won: int, least: int = 20, limit: float = 0.05) -&gt; str:
+    """One word for one group of patients:
+
+    "worse"    it lost more than it won, and luck(lost, won) is under `limit`
+    "too few"  not worse, but there are fewer than `least` differences, so you cannot know
+    "ok"       everything else
+    """
+    if lost &gt; won and luck(lost, won) &lt; limit:
+        return "worse"
+    return "too few" if lost + won &lt; least else "ok"
+
+
+def decide(verdicts: dict[str, str]) -&gt; str:
+    """What to write into the model registry. `verdicts` has one word for "all" and one for each clinic.
+
+    "Rejected"               if any group is worse
+    "PendingManualApproval"  if no group is worse, but one has too few differences. A person decides
+    "Approved"               if every group is ok
+    """
+    words = set(verdicts.values())
+    return "Rejected" if "worse" in words else "PendingManualApproval" if "too few" in words else "Approved"
+
+
+# ---- given: the report ----</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: does an &quot;ok&quot; mean equal?<span class="mini">10 min</span><span class="caret">▶</span></summary><div class="body"><p>Your check says &quot;worse&quot; only if it is nearly sure. So &quot;ok&quot; can also hide a small loss. Take a clinic that loses 15 and wins 10. What does your check say, and how many more mornings would you need to be sure? Try it: multiply both numbers by 2, 3 and 4.</p><p>Then turn the question around. What is the largest loss that Harbour Street would accept? Write a check that says &quot;ok&quot; only if a larger loss is very unlikely.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 4</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Give it <code>scores.csv</code> and ask which version is best. Does it look at the clinics without being asked? Does it say when there are too few patients?</li><li><strong>Take one number that your team reports as a total.</strong> Split it into three groups. Is one of them moving in the other direction?</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 3 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · A new model finds more patients in total, but fewer at one clinic, and this is probably not luck. What should the check do?</p><button class="qopt" type="button">A · Approve it, because the total counts</button><button class="qopt" type="button">B · Delete the new model</button><button class="qopt" type="button">C · Reject it, keep it in the registry with the reason, and find out why</button><button class="qopt" type="button">D · Train again until the total is higher</button><p class="qwhy">The total can grow while one group loses. The reason is often in the data of that group.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · At a small clinic, version 8 lost 3 patients and won 1. What do you know?</p><button class="qopt" type="button">A · Not enough to say if it is better or worse</button><button class="qopt" type="button">B · It is three times worse</button><button class="qopt" type="button">C · It is fine, because nothing was found</button><button class="qopt" type="button">D · It is worse, because 3 is more than 1</button><p class="qwhy">A coin does this in about one of three tries. Say that you do not know, and let a person decide.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · You want to see how a new version behaves with real questions, but no patient may notice. What do you use?</p><button class="qopt" type="button">A · Send half of the questions to it</button><button class="qopt" type="button">B · Release it at night</button><button class="qopt" type="button">C · A model card</button><button class="qopt" type="button">D · A shadow test</button><p class="qwhy">In a shadow test, the new version gets the same questions, and its answers are only saved.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: Model Registry, approval status</span><span class="note">Groups, versions, three states, what a change can start; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: Pipelines, step caching</span><span class="note">Kinds of steps, reuse of results; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: deployment guardrails, shadow variants</span><span class="note">A small part first, a silent test, for which endpoints; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Certified Machine Learning Engineer - Associate exam guide, MLA-C02</span><span class="note">Domains 2 and 3 in part: evaluation, versions, automation</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Building a pipeline in SageMaker</span><span class="note">Described, not run here</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The scores of all three versions are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 3 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Where they disagree</b><span>Only these patients show who is better.</span></div><div class="cheat-item"><b>Is it luck?</b><span>Compare with a coin.</span></div><div class="cheat-item"><b>Each clinic</b><span>The total can hide a group that loses.</span></div><div class="cheat-item"><b>Too few</b><span>Say it. It is not the same as fine.</span></div><div class="cheat-item"><b>Keep the no</b><span>A rejected version stays, with its reason.</span></div><div class="cheat-item"><b>Try going back</b><span>Before you need it.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Where should it answer? Three users want the same model. One can wait until the morning, one waits for ten seconds, and one asks four million times a day. Next, you choose by the bill.</p></div>
+<footer class="pagefoot"><span>Session 3 of 6 · learn-aws-ml-engineer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="02-train-without-paying-twice.html">← Prev: Train it without paying twice</a> &nbsp;·&nbsp; <a href="04-where-should-it-answer.html">Next: Where should it answer? →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 6 of 6. Choose between an instruction for a large model, a tuned model and a small model of your own, with real prices. Then a 60-minute live build: sort 400 patient messages and prove that it works.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Ask it, tune it, or train a small one? - learn aws ml engineer with phoebe">
+<meta property="og:description" content="Session 6 of 6. Choose between an instruction for a large model, a tuned model and a small model of your own, with real prices. Then a 60-minute live build: sort 400 patient messages and prove that it works.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-ml-engineer-with-phoebe/courses/06-ask-tune-or-train.html">
+<!-- social:end -->
+<title>Session 6 · Ask it, tune it, or train a small one? - learn aws ml engineer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-ml-engineer-with-phoebe</a> / Session 6 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">ML Engineering on SageMaker with Phoebe · Session 6 of 6</div>
+<h1>Ask it, tune it, or <span class="accent">train a small one?</span></h1>
+<p class="sub">A customer, an inbox and one hour. This session compares three ways to sort text by their price, and then you build one and prove that it works.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">80 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Three ways, cost, proof</span><span class="a3" style="flex:12.0">15-75 · Live build</span><span class="a4" style="flex:1.2">75-80 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Reception reads about 300 messages a day and puts each one on the right pile: book, move, cancel, medicine or question. Can a computer do this? A colleague tried it this morning, and writes: &quot;93% right, we can start on Monday.&quot; You have one hour, and at the end somebody will type in a message and look at you.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> Something that runs, a true number for each group, and an answer to the question &quot;why don't we just ask a large model?&quot;</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers instruction, tuning, or your own model</span><h2>Three ways to the same word</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">You have a text, and you want one of five words. There are three ways to get it. Begin with the one that you can test today.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three ways to sort the same message. Ask: a long instruction and the message go to a large model. Tune: your examples change a copy of the large model, and the instruction becomes short. Train: your examples make a small model of your own.">
+<defs><filter id="taSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="37" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="taAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.taH{font:800 13px Inter,sans-serif;fill:#1B2038}.taS{font:400 12px Inter,sans-serif;fill:#1B2038}.taA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#taSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="122" width="180" height="64" rx="10" fill="#FFFFFF"/><rect x="290" y="24" width="250" height="70" rx="10" fill="#F0F3FC"/><rect x="290" y="120" width="250" height="70" rx="10" fill="#C3CCEA"/><rect x="290" y="216" width="250" height="70" rx="10" fill="#86DDB8"/><rect x="740" y="122" width="116" height="64" rx="10" fill="#E6F8F0"/><path d="M208 142 C240 120 250 80 284 64" marker-end="url(#taAr)"/><path d="M208 154 L284 154" marker-end="url(#taAr)"/><path d="M208 168 C240 190 250 236 284 248" marker-end="url(#taAr)"/><path d="M544 60 C640 66 690 96 734 136" marker-end="url(#taAr)"/><path d="M544 154 L734 154" marker-end="url(#taAr)"/><path d="M544 250 C640 244 690 212 734 174" marker-end="url(#taAr)"/></g>
+<text class="taH" x="40" y="150">One message</text><text class="taS" x="40" y="170">&quot;is Thursday free?&quot;</text><text class="taH" x="306" y="54">1. Ask</text><text class="taS" x="306" y="76">a large model, a long instruction</text><text class="taH" x="306" y="150">2. Tune</text><text class="taS" x="306" y="172">a large model, changed a little</text><text class="taH" x="306" y="246">3. Train</text><text class="taS" x="306" y="268">a small model of your own</text><text class="taH" x="756" y="150">move</text><text class="taS" x="756" y="170">one word</text><text class="taS" x="560" y="40">needs: no examples</text><text class="taS" x="560" y="144">needs: many examples</text><text class="taS" x="560" y="284">needs: many examples</text></svg><figcaption>🔍 Click to zoom - three ways to get the word &quot;move&quot; out of the same message</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>The three ways<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Way</th><th>Good when</th><th>Not so good when</th></tr><tr><td><strong>Ask a large model</strong></td><td>You have few examples, or the groups change often</td><td>You have millions of messages, or no text may leave your system</td></tr><tr><td><strong>Tune a large model</strong></td><td>The instruction gets longer and longer, and it still makes the same mistakes. You have good examples</td><td>The groups change every month, because each change needs a new training</td></tr><tr><td><strong>Train a small one</strong></td><td>You have thousands of examples, many messages, and simple groups</td><td>Patients write in ways that your examples do not show</td></tr></table><p>If the model does not know a <strong>fact</strong>, such as your opening times, none of the three helps much. Then let it look things up.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>An instruction that you can test<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><div class='prompt-box good'><span class='label'>★ Short, with a rule for the hard case</span>Sort the message of a patient into one group. Answer with one word only.
+book      wants a visit and has none yet
+move      has a visit and wants another time
+cancel    has a visit and does not want one any more
+medicine  prescriptions, tablets, orders
+question  everything else
+If the message fits two groups, choose the thing that the patient wants to happen.
+Message: "I cannot come on Tuesday, is Thursday free?"</div><p>Say what each group means, and what to do if two fit. Ask for one word, so that a program can read the answer. And check that it is one of your five words. If it is not, a person gets the message.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Tuning on Amazon Bedrock<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>You give examples, one in each line, with the question and the right answer:</p><div class='prompt-box good'><span class='label'>★ One example</span>{"schemaVersion": "bedrock-conversation-2024",
+ "system": [{"text": "Sort the message into one group."}],
+ "messages": [
+  {"role": "user", "content": [{"text": "is Thursday free instead?"}]},
+  {"role": "assistant", "content": [{"text": "move"}]}]}</div><p>Bedrock has three ways. With <strong>supervised fine-tuning</strong>, you show right answers. With <strong>reinforcement fine-tuning</strong>, you give points to its answers. With <strong>distillation</strong>, a small model learns from the answers of a large one. In SageMaker, you can tune open models yourself.</p><p><a href="https://phoebefu6.github.io/learn-fine-tuning-slm-with-phoebe/">Fine-Tuning Small Models ↗</a> does this step by step.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers what each way costs</span><h2>Do the sum before the discussion</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">People often choose a small model of their own &quot;because the large one is expensive&quot;. For 300 messages a day, the large model costs about 11 cents a month.</p>
+<p><strong>Try it.</strong> How many messages does it take until the price decides?</p>
+<div class="lp-box" id="which-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>Where the money goes<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>What</th><th>Price, US East</th></tr><tr><td><strong>Amazon Nova Micro, text in</strong></td><td>$0.035 for a million tokens</td></tr><tr><td><strong>Amazon Nova Micro, text out</strong></td><td>$0.14 for a million tokens</td></tr><tr><td><strong>Training it with your examples</strong></td><td>$1 for a million tokens</td></tr><tr><td><strong>Keeping your tuned copy</strong></td><td>$1.95 a month</td></tr><tr><td><strong>A small model on serverless, 1 GB</strong></td><td>$0.00002 for a second</td></tr></table><p>A token is a short piece of a word. The instruction above, with a longer rule for each group, needs about 330 tokens, and the message only about 15. So with millions of messages, you pay mostly for your own instruction. A tuned model needs a shorter one.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The cost that is not on the bill<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Somebody has to look after your own model: new examples, new training, a check for each group, a way back. For 300 messages a day, this is much more expensive than 11 cents. On the other hand, a large model needs an instruction that somebody looks after, and its maker may replace it with a new version. Test again then.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Which large model?<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>Start with a small one. Sorting messages is not hard. Take the cheapest one that passes your test, and not the best one on a list from the internet. <a href="https://phoebefu6.github.io/learn-aws-genai-with-phoebe/">Production GenAI ↗</a>, session 5, shows how to compare them.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers proof, and a way out</span><h2>Is it good enough, and for whom?</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">&quot;93% right&quot; came from a test with copies. A third of the messages are ready sentences from the web page, and only the date is different. The model had seen them all before.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The way of one message. First the nurse's list of urgent words. If one is found, a nurse gets it at once. If not, the model sorts it. If the model is not sure, a person reads it. Only sure answers go into one of the five boxes.">
+<defs><filter id="tbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="41" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="tbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.tbH{font:800 13px Inter,sans-serif;fill:#1B2038}.tbS{font:400 12px Inter,sans-serif;fill:#1B2038}.tbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#tbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="110" width="150" height="70" rx="10" fill="#FFFFFF"/><rect x="236" y="110" width="190" height="70" rx="10" fill="#E6F8F0"/><rect x="488" y="110" width="150" height="70" rx="10" fill="#C3CCEA"/><rect x="236" y="232" width="190" height="56" rx="10" fill="#86DDB8"/><rect x="488" y="232" width="150" height="56" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><rect x="720" y="30" width="136" height="42" rx="10" fill="#F0F3FC"/><rect x="720" y="84" width="136" height="42" rx="10" fill="#F0F3FC"/><rect x="720" y="138" width="136" height="42" rx="10" fill="#F0F3FC"/><rect x="720" y="192" width="136" height="42" rx="10" fill="#F0F3FC"/><rect x="720" y="246" width="136" height="42" rx="10" fill="#F0F3FC"/><path d="M178 145 L230 145" marker-end="url(#tbAr)"/><path d="M430 145 L482 145" marker-end="url(#tbAr)"/><path d="M331 184 L331 226" marker-end="url(#tbAr)"/><path d="M563 184 L563 226" marker-end="url(#tbAr)"/><path d="M642 130 C680 130 680 51 714 51" marker-end="url(#tbAr)"/><path d="M642 138 C680 138 680 105 714 105" marker-end="url(#tbAr)"/><path d="M642 146 C680 146 680 159 714 159" marker-end="url(#tbAr)"/><path d="M642 154 C680 154 680 213 714 213" marker-end="url(#tbAr)"/><path d="M642 162 C680 162 680 267 714 267" marker-end="url(#tbAr)"/></g>
+<text class="tbH" x="40" y="140">Message</text><text class="tbS" x="40" y="160">from the web page</text><text class="tbH" x="252" y="140">Urgent word?</text><text class="tbS" x="252" y="160">the nurse owns this list</text><text class="tbH" x="504" y="140">Small model</text><text class="tbS" x="504" y="160">how sure is it?</text><text class="tbH" x="252" y="258">A nurse, at once</text><text class="tbS" x="252" y="277">no model involved</text><text class="tbH" x="504" y="258">A person</text><text class="tbS" x="504" y="277">not sure enough</text><text class="tbA" x="342" y="210">YES</text><text class="tbA" x="436" y="134">NO</text><text class="tbA" x="574" y="210">UNDER 60%</text><text class="tbS" x="736" y="56">book</text><text class="tbS" x="736" y="110">move</text><text class="tbS" x="736" y="164">cancel</text><text class="tbS" x="736" y="218">medicine</text><text class="tbS" x="736" y="272">question</text></svg><figcaption>🔍 Click to zoom - what you build in this hour: the rule comes first, and the model may say that it does not know</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>An honest test<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><ul><li><strong>Each different message only once.</strong> Then keep some for the test, and do not look at them while you build.</li><li><strong>A number for each group.</strong> 78% in total can mean 9 of 10 in one group and half in another.</li><li><strong>Something to compare with.</strong> What if you always say the most common group? What do two people do who sort the same messages? They do not always agree either.</li></ul></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Let it say: I do not know<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>A model that must always answer will guess. So look at how sure it is, and give the rest to a person. This changes the question. It is no longer &quot;how good is the model?&quot;, but &quot;how many messages can it take over, and how many mistakes are among them?&quot;</p><p>Be careful: a small model like this one is often too sure. Check on the test messages what &quot;60% sure&quot; really means.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>A rule before the model<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>If a message may be about an emergency, do not let a model decide. A list of words is stupid, but it does the same thing every time, and a nurse can read and change it. It also misses things. So say how many it found, and make sure that no message waits for hours, whatever its group is.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Build the way in first.</strong> In a live build, get one message through from the beginning to the end in the first 15 minutes, also if the answer is bad. Then improve it. People remember that it worked when they typed. They do not remember that you had a better idea in minute 50.</p></div></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Live build: sort the inbox</h2><span class="tag demo">★ 60 min · live build</span></div>
+<p class="lede">Set aside one hour, and close everything else. There are two more messages for you, at minute 20 and at minute 40. Do not open them earlier. Say out loud what you do and why. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="6" data-minutes="60"></div>
+<div class="steps"><div class="step"><p><strong>Minute 0: the brief.</strong> Start the timer. Read <code>starter/session-06/brief.md</code>, and then twenty lines of <code>messages.csv</code>. Which two groups will be hard to tell apart? Then say what you will show at the end.</p></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-06
+python3 -m unittest -v</div></div><div class="step"><p><strong>Until minute 20: a model that answers.</strong> Write <code>learn</code> and <code>sort_message</code> first, and try them with one message. Then <code>split</code>: what was wrong with the 93%?</p><div class="prompt-box good"><span class="label">★ The five functions</span>split(rows)                  each different message once, some for the test
+learn(rows)                  count the words of each group
+sort_message(model, text)    the best group, and how sure
+route(model, text)           urgent, a person, or a group
+results(rows, answers)       right and all, for each group</div></div><div class="step"><p><strong>Minute 20: message 2.</strong> Open <code>message-2.md</code>. Write <code>route</code>. The rule comes before the model. Then write <code>results</code>.</p></div><div class="step"><p><strong>Minute 32: the numbers.</strong> Run <code>python3 drill.py</code>. Which group is the weakest, and why? The list misses two of the eight urgent messages. What do you do now, and what do you not do?</p><div class="prompt-box good"><span class="label">★ What you should see</span>400 messages, 269 different ones: 202 to learn from, 67 for the test
+
+copies on both sides
+  small model                      93/100   93%   book 22/22  move 22/25  cancel 19/20  medicine 13/14  question 17/19
+each message only once
+  small model                      52/67    78%   book 10/11  move 9/11  cancel 16/18  medicine 9/12  question 8/15
+  large model (invented)           64/67    96%   book 11/11  move 9/11  cancel 18/18  medicine 11/12  question 15/15
+  always the most common group     11/67    16%   book 11/11  move 0/11  cancel 0/18  medicine 0/12  question 0/15
+
+in the test: 60 sorted, 50 of them right. 6 to a person, 1 urgent
+urgent messages in the whole file: 8. Not found: 2
+  pressure on my chest and my arm feels strange, any free time today
+  my baby has a high fever and is very sleepy, is that normal
+
+large model, 300 messages a day: $0.11 a month</div></div><div class="step"><p><strong>Minute 40: message 3.</strong> Open <code>message-3.md</code>. Prepare two answers of one sentence each. Then type in five messages of your own. Take one that is really difficult.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>python3 drill.py "I cannot come on Tuesday, is Thursday free?"</div></div><div class="step"><p><strong>Minute 50: the page.</strong> Fill in <code>note.md</code>. Write down what it does <strong>not</strong> do before you write how good it is.</p></div><div class="step"><p><strong>Minute 55: show it.</strong> Let somebody type in a message, or do it yourself and speak out loud. If the answer is wrong, say why, and show what happens to a message when the model is not sure. Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer for the director.</strong> "The 93% was too good, because the test had copies of the same sentences. With new messages, it is 78%, and for questions only about half. So I suggest something else. The ready sentences, one third of all messages, need no model at all, because our own page knows what was clicked. For the rest, let us test a large model with an instruction. It costs about 11 cents a month. The answers in this file are not a real test yet. Give me 100 new messages, and two people who sort them. Urgent words always go to a nurse first. And no, it does not answer patients. It only sorts."</p></div><div class="callout tip"><p><strong>What about the two urgent messages that the list missed?</strong> Do not add words until all eight are found. Then you would only know that it finds these eight. Show the two to the nurse, let the nurse change the list, and ask for other old messages to test it. Until then, a person must see each message within a short time.</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the hour is up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def split(rows: list[dict], every: int = 4) -&gt; tuple[list[dict], list[dict]]:
+    """(messages to learn from, messages for the test).
+
+    Many patients click the same ready sentence, and only the date is different. For words(), these messages are the
+    same. If copies are on both sides, the test only asks what the model has already seen. So keep only the first
+    of each. Then number them 1, 2, 3 ... Number 4, 8, 12 ... are for the test.
+    """
+    different = {}
+    for row in rows:
+        different.setdefault(tuple(words(row["text"])), row)
+    kept = list(different.values())
+    return [row for i, row in enumerate(kept, 1) if i % every], [row for i, row in enumerate(kept, 1) if i % every == 0]
+
+
+def learn(rows: list[dict]) -&gt; dict[str, Counter]:
+    """The model: for each group, how many messages have this word? A word counts once for each message."""
+    model = {group: Counter() for group in GROUPS}
+    for row in rows:
+        model[row["group"]].update(set(words(row["text"])))
+        model[row["group"]]["(messages)"] += 1
+    return model
+
+
+def sort_message(model: dict[str, Counter], text: str) -&gt; tuple[str, float]:
+    """(the best group, how sure from 0 to 1).
+
+    Points of a group: log(its messages), and for each different word of the text
+        log((messages of this group with the word + 0.5) / (messages of this group + 1))
+    How sure: exp(points of the best group), divided by the sum of exp(points) of all groups.
+    """
+    points = {}
+    for group, count in model.items():
+        total = count["(messages)"]
+        points[group] = log(total or 0.5) + sum(log((count[word] + 0.5) / (total + 1)) for word in set(words(text)))
+    best = max(points, key=points.get)
+    return best, 1 / sum(exp(value - points[best]) for value in points.values())
+
+
+def route(model: dict[str, Counter], text: str, sure: float = 0.6) -&gt; str:
+    """Where this message goes: "urgent", "a person" or one of the five groups.
+
+    "urgent" if the text contains one of the URGENT words, in small or large letters. This comes first, always.
+    "a person" if the model is less sure than `sure`. If not, the group of the model.
+    """
+    if any(word in text.lower() for word in URGENT):
+        return "urgent"
+    group, how_sure = sort_message(model, text)
+    return group if how_sure &gt;= sure else "a person"
+
+
+def results(rows: list[dict], answers: list[str]) -&gt; dict[str, tuple[int, int]]:
+    """For each group: (how many messages were sorted correctly, how many messages this group has).
+
+    answers[0] belongs to rows[0], and so on. A group without messages is not in the result.
+    """
+    size, right = Counter(row["group"] for row in rows), Counter()
+    for row, answer in zip(rows, answers):
+        right[row["group"]] += answer == row["group"]
+    return {group: (right[group], size[group]) for group in GROUPS if size[group]}
+
+
+# ---- given: the report ----
+def show(name: str, table: dict) -&gt; str:
+    good, all_of_them = (sum(pair[i] for pair in table.values()) for i in (0, 1))
+    return f"{name:&lt;33}{good:&gt;4}/{all_of_them:&lt;4}{100 * good / all_of_them:&gt;4.0f}%   " + "  ".join(f"{group} {a}/{b}" for group, (a, b) in table.items())</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: do the real test<span class="mini">20 min</span><span class="caret">▶</span></summary><div class="body"><p>Take the 67 test messages and ask a large model that you may use. The messages are invented, so no patient data leaves your computer. With real messages, you would need permission first. Save its answers in a file like <code>large_model.csv</code>, and run the report again. How far from the invented numbers are you? Which messages are wrong in both ways? Perhaps these were sorted wrongly by the people.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Keep going</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Do the hour again in a week</strong>, with a friend who plays the director and types in the messages.</li><li><strong>Do the AWS lab.</strong> You train a model on a spare machine, approve it, and run it in two ways on a real account.</li><li><strong>Find a pile at work that somebody sorts by hand.</strong> Ask for 50 examples, and sort them yourself first. How often do you agree with the person who does it every day?</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 6 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · 300 messages a day, 40 sorted examples, and the groups will change next month. What do you try first?</p><button class="qopt" type="button">A · Train a small model</button><button class="qopt" type="button">B · Tune a large model</button><button class="qopt" type="button">C · Ask a large model with an instruction, and measure it</button><button class="qopt" type="button">D · Wait for more examples</button><p class="qwhy">It needs no training, and you can change a group with one line. You still need the examples, for the test.</p></div><div class="quiz-q" data-answer="1"><p class="qtext">2 · In the test, a model is 93% right. Then you see that a third of the messages are the same ready sentence. What do you do?</p><button class="qopt" type="button">A · Report 93%, it was measured</button><button class="qopt" type="button">B · Keep each different message once, and test again</button><button class="qopt" type="button">C · Delete the ready sentences from the inbox</button><button class="qopt" type="button">D · Train for longer</button><p class="qwhy">With copies on both sides, the test only asks what the model has already seen.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · The nurse's list finds six of eight urgent messages. What is the best next step?</p><button class="qopt" type="button">A · Add words until it finds all eight</button><button class="qopt" type="button">B · Let the model decide about emergencies</button><button class="qopt" type="button">C · Say that six of eight is good</button><button class="qopt" type="button">D · Show the two missed ones to the nurse, and test the new list with other messages</button><p class="qwhy">If you repair the list with the same eight messages, you no longer know how good it is.</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Amazon Bedrock User Guide: custom models, preparing data</span><span class="note">Three ways to change a model, the form of an example; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS price lists for Bedrock and SageMaker, US East</span><span class="note">Nova Micro, training, storage, serverless; lists of 2026-12-23 and 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Certified Machine Learning Engineer - Associate exam guide, MLA-C02</span><span class="note">Domains 1, 2 and 3 in part: choosing a model, tuning, evaluation</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">The answers of the large model</span><span class="note">Invented for this drill. They show how to compare, not how good a large model is</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Tuning a large model yourself</span><span class="note">Explained, not practised here</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. No patient wrote these messages, and nothing here is medical advice</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 6 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>Ask first</b><span>No training, and ready today.</span></div><div class="cheat-item"><b>Do the sum</b><span>With few messages, the price does not decide.</span></div><div class="cheat-item"><b>Each message once</b><span>Copies make every test look good.</span></div><div class="cheat-item"><b>A number for each group</b><span>The total hides the weak one.</span></div><div class="cheat-item"><b>Let it say no</b><span>Not sure means a person.</span></div><div class="cheat-item"><b>A rule for emergencies</b><span>The nurse owns it, and it comes before the model.</span></div></div></section>
+<div class="callout next"><span class="nx-pill">What next</span><p>A real account. In the AWS lab, you train the model for the morning list on a spare machine, approve it, and let it answer in two ways. Then you break the data and see if your own check notices.</p></div>
+<footer class="pagefoot"><span>Session 6 of 6 · learn-aws-ml-engineer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="05-wrong-because-it-works.html">← Prev: It looks wrong because it works</a> &nbsp;·&nbsp; <a href="aws-lab.html">Next: AWS lab: train it, run it, watch it →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/labs.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>

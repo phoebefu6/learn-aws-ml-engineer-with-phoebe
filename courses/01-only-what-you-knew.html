@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- social:start -->
+<meta name="description" content="Session 1 of 6. Prepare data for a model without giving the answer away. Facts from the future, two clocks, SageMaker Feature Store, and one function for training and live use. Ends with a 25-minute Python drill.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Learn with Phoebe">
+<meta property="og:title" content="Only what you knew that day - learn aws ml engineer with phoebe">
+<meta property="og:description" content="Session 1 of 6. Prepare data for a model without giving the answer away. Facts from the future, two clocks, SageMaker Feature Store, and one function for training and live use. Ends with a 25-minute Python drill.">
+<meta property="og:url" content="https://phoebefu6.github.io/learn-aws-ml-engineer-with-phoebe/courses/01-only-what-you-knew.html">
+<!-- social:end -->
+<title>Session 1 · Only what you knew that day - learn aws ml engineer with phoebe</title>
+<link rel="stylesheet" href="../assets/style.css?v=1">
+</head>
+<body>
+<div class="toolbar"><div class="wrap">
+<span class="crumb"><a href="../index.html">learn-aws-ml-engineer-with-phoebe</a> / Session 1 of 6</span>
+<button class="btn" id="toggle-all" type="button">Expand all</button>
+<button class="btn primary" id="zoom-toggle" type="button">Projector zoom: off</button>
+</div></div>
+<header class="masthead"><div class="wrap">
+<div class="eyebrow">ML Engineering on SageMaker with Phoebe · Session 1 of 6</div>
+<h1>Only what you knew <span class="accent">that day</span></h1>
+<p class="sub">A model was right 98 times out of 100 in the test, and 41 times in real life. This session shows how to find the fact that gave the answer away, and how to build honest data.</p>
+<div class="chip-row"><span class="chip level">🟠 Advanced level</span><span class="chip audience">Python basics needed for the drill</span><span class="chip audience">No AWS account needed</span><span class="chip time">45 min</span></div>
+<div class="agenda"><span class="a2" style="flex:3">0-15 · Leaks, clocks, one recipe</span><span class="a3" style="flex:5.0">15-40 · Coding drill</span><span class="a4" style="flex:1.2">40-45 · Quiz</span></div>
+</div></header>
+<main class="wrap">
+<section class="section" id="intro"><div class="section-kicker"><span class="klabel">Part 0</span><h2>Where we start</h2></div>
+<p class="lede">Brackenhall Clinics, a constructed group of four clinics, loses about one visit in six, because the patient does not come. Reception has time for five calls each morning. A model should say whom to call. Somebody trained one on an export of all visits, and in the test, 98 of its 100 calls were right. In real mornings, only 41 were.</p><div class="callout win"><p><strong>★ What you walk out with.</strong> Training rows that contain only what reception knew at 07:00, and a test result that you can promise to a customer. Here it is 47 of 100, not 98.</p></div></section>
+<section class="section" id="part-1"><div class="section-kicker"><span class="klabel">Part 1 · covers finding facts from the future</span><h2>The test already knew the answer</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">The export has a column called <code>letter</code>. When a patient does not come, the clinic writes to them. So the letter follows the empty chair. In the export, all 821 visits with a letter were missed. The model learned one rule: a letter means that nobody came.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One visit on a line of time. The call on 9 February and the move on 17 February come before the list, which is made at 07:00 on 23 February. After it come the empty chair at 16:30, the note on 2 March and the letter on 5 March.">
+<defs><filter id="raSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="raAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.raH{font:800 13px Inter,sans-serif;fill:#1B2038}.raS{font:400 12px Inter,sans-serif;fill:#1B2038}.raA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#raSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="86" width="434" height="128" rx="10" fill="#F0F3FC"/><rect x="486" y="86" width="364" height="128" rx="10" fill="#FFFFFF" stroke-dasharray="7 6"/><path d="M50 150 L836 150" marker-end="url(#raAr)"/><path d="M475 58 L475 232" stroke="#5A6BAF" stroke-width="4"/><circle cx="90" cy="150" r="9" fill="#FFFFFF"/><circle cx="290" cy="150" r="9" fill="#FFFFFF"/><circle cx="540" cy="150" r="9" fill="#27315C"/><circle cx="660" cy="150" r="9" fill="#27315C"/><circle cx="770" cy="150" r="9" fill="#27315C"/></g>
+<text class="raA" x="30" y="72">THE MODEL MAY USE THIS</text><text class="raA" x="640" y="72">THIS TELLS IT THE ANSWER</text><text class="raH" x="60" y="126">9 Feb</text><text class="raS" x="60" y="184">calls for a visit</text><text class="raH" x="260" y="126">17 Feb</text><text class="raS" x="260" y="184">asks for a new time</text><text class="raH" x="505" y="126">16:30</text><text class="raS" x="505" y="184">does not come</text><text class="raH" x="632" y="126">2 Mar</text><text class="raS" x="632" y="184">typed in</text><text class="raH" x="746" y="126">5 Mar</text><text class="raS" x="746" y="184">a letter</text><text class="raH" x="400" y="40">23 Feb, 07:00: the list</text></svg><figcaption>🔍 Click to zoom - one visit of patient P-0239, and the moment when the list is made</figcaption></figure>
+<p>On a real morning, no visit of that day has a letter yet. The best column is always empty, and the model is left with the weak ones. This is called <strong>data leakage</strong>.</p>
+<details class="card" open><summary><span class="mode live">Live</span>Three questions for every column<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><ol><li><strong>When is it filled in?</strong> If it is after the visit, it has to go.</li><li><strong>Can it still change later?</strong> A total such as &quot;visits missed&quot; grows. The export shows the total of today, not of that morning.</li><li><strong>Is it too good?</strong> If one value nearly always means &quot;did not come&quot;, ask the person who fills it in.</li></ol><p>You usually cannot answer the first two from the file. Ask reception how a normal day works.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>The quiet one: a total that grew<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Take the letter out, and the test still says 65 of 100. The reason is the column <code>missed</code>. In the export, it also counts the visit that you want to predict.</p><table class="clean"><tr><th>Visits missed before</th><th>Export: did not come</th><th>That morning: did not come</th></tr><tr><td><strong>0</strong></td><td>0%</td><td>12%</td></tr><tr><td><strong>1</strong></td><td>17%</td><td>22%</td></tr><tr><td><strong>2 or more</strong></td><td>45%</td><td>41%</td></tr></table><p>Look at the first line. In the export, a patient with 0 missed visits has never missed one, so this visit cannot be missed either. No check for &quot;too many missed&quot; finds this.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Test on the future<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>If you mix all visits and take some of them for the test, the model learns from Thursday and is tested on Tuesday. A real model never can. So learn from January to May, and test on June.</p><p>This does not find the letter by itself, because June has letters too. You need both: honest rows, and a test on later days.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Why &quot;84% right&quot; is not good<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>In June, 84 of 100 patients came. A program that always says &quot;they will come&quot; is 84% right, and finds nobody. When one answer is rare, the share of right answers says very little. This is called <strong>class imbalance</strong>.</p><p>So count what reception needs: of the patients called, how many would not have come? Without a model it is 16 of 100.</p><p><a href="https://phoebefu6.github.io/learn-model-evaluation-with-phoebe/">Model Evaluation ↗</a>, session B5, puts a price on each kind of mistake.</p></div></details></section>
+<section class="section" id="part-2"><div class="section-kicker"><span class="klabel">Part 2 · covers two clocks, and SageMaker Feature Store</span><h2>When did it happen, and when did you know?</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Harbour Street still uses paper. Once a month, somebody types in who did not come. So a visit missed on 12 March gets into the system on 1 April. On 23 March it had happened, but nobody at reception could know it.</p>
+<p><strong>Try it.</strong> These are five facts about one patient. Choose a morning and a rule, and look at the row. When do the three rules give the same row?</p>
+<div class="lp-box" id="knew-lab"></div>
+<details class="card" open><summary><span class="mode live">Live</span>Keep both times<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Give every fact two times: <strong>when it was true</strong>, and <strong>when you knew it</strong>. For a model, the second one counts. If you store only the first, you cannot rebuild an old morning later.</p><p>In this drill the difference is small: 8 of 867 visits in June. If results arrive after weeks, as with lab tests or payments, it is large.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>SageMaker Feature Store<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>This AWS service keeps facts for models, in two places:</p><table class="clean"><tr><th>Store</th><th>What it keeps</th><th>Use it for</th></tr><tr><td><strong>Online</strong></td><td>Only the newest record for each patient, by event time</td><td>The morning list, or an answer in a web page</td></tr><tr><td><strong>Offline</strong></td><td>All records, in your S3. New ones are added, old ones stay</td><td>Training rows, as they were on any day</td></tr></table><p>Each record needs an <strong>event time</strong>, and you choose it. The filter for old days looks at this time. So give it the time when you knew the fact, or the future comes back in.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>The rows of an old morning, in Athena<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>AWS shows this kind of query for the offline store. It takes the newest record of each patient before one moment:</p><div class='prompt-box good'><span class='label'>★ Time travel</span>SELECT * FROM (
+  SELECT *, row_number() OVER (
+    PARTITION BY patient
+    ORDER BY event_time DESC, api_invocation_time DESC, write_time DESC
+  ) AS newest
+  FROM patient_features
+  WHERE event_time &lt;= timestamp '2026-03-23 07:00:00'
+) WHERE newest = 1 AND NOT is_deleted</div><p>For many visits, each with its own morning, the SageMaker library has <code>point_in_time_accurate_join()</code>. Neither has been run on a real account for this page.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Do you need a feature store?<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>For one list each morning, usually not. A table with two times and one tested function is enough, and you built that in the drill. It starts to pay when several models share the same facts, or when an answer has to come in milliseconds.</p><p>The price in US East is $1.25 for a million writes, $0.25 for a million reads and $0.45 a month for each GB in the online store. <a href="https://phoebefu6.github.io/learn-feature-engineering-with-phoebe/">Feature Engineering ↗</a>, session A4, helps you decide.</p></div></details></section>
+<section class="section" id="part-3"><div class="section-kicker"><span class="klabel">Part 3 · covers the same code for training and for live use</span><h2>One recipe for both kitchens</h2><span class="tag concept">5 min live</span></div>
+<p class="lede">Often one person writes the training code in a notebook, and another writes the morning list as an app. Both count &quot;visits missed&quot;. One counts moved visits too, and one does not. No error appears, and the list is a little worse every day.</p>
+<figure class="zoomable"><svg viewBox="0 0 880 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Both roads use the same function. To learn, the function gets each old visit with the facts known on its own morning. For the list, it gets the visits of today with the facts known at 07:00. Both give rows with the same columns.">
+<defs><filter id="rbSk" x="-3%" y="-3%" width="106%" height="106%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="19" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/></filter><marker id="rbAr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#1B2038" stroke-width="1.6"/></marker></defs><style>.rbH{font:800 13px Inter,sans-serif;fill:#1B2038}.rbS{font:400 12px Inter,sans-serif;fill:#1B2038}.rbA{font:700 12px Inter,sans-serif;fill:#27315C}</style>
+<g filter="url(#rbSk)" fill="none" stroke="#1B2038" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="50" width="220" height="76" rx="10" fill="#FFFFFF"/><rect x="30" y="186" width="220" height="76" rx="10" fill="#FFFFFF"/><rect x="350" y="104" width="190" height="104" rx="10" fill="#86DDB8"/><rect x="650" y="50" width="200" height="76" rx="10" fill="#C3CCEA"/><rect x="650" y="186" width="200" height="76" rx="10" fill="#C3CCEA"/><path d="M254 88 C300 90 316 126 344 140" marker-end="url(#rbAr)"/><path d="M254 224 C300 222 316 188 344 174" marker-end="url(#rbAr)"/><path d="M544 140 C590 126 606 92 644 88" marker-end="url(#rbAr)"/><path d="M544 174 C590 188 606 220 644 224" marker-end="url(#rbAr)"/></g>
+<text class="rbA" x="30" y="34">TO LEARN, ONCE A MONTH</text><text class="rbA" x="30" y="170">FOR THE LIST, EVERY MORNING</text><text class="rbH" x="46" y="82">Old visits</text><text class="rbS" x="46" y="104">facts known that morning</text><text class="rbH" x="46" y="218">Visits of today</text><text class="rbS" x="46" y="240">facts known at 07:00</text><text class="rbH" x="366" y="150">features()</text><text class="rbS" x="366" y="172">one file, one version</text><text class="rbH" x="666" y="82">Rows with answers</text><text class="rbS" x="666" y="104">the model learns</text><text class="rbH" x="666" y="218">Rows without answers</text><text class="rbS" x="666" y="240">the model picks five</text></svg><figcaption>🔍 Click to zoom - one function for learning and for the list</figcaption></figure>
+<details class="card" open><summary><span class="mode live">Live</span>Save what the model saw<span class="mini">2 min</span><span class="caret">▶</span></summary><div class="body"><p>Even with one function, the data can differ. So save every row that the morning list uses. A month later, build the same rows again for training, and compare them. Each column with a difference has a problem that you can go and find.</p><p>In the drill, this check finds 132 letters that no morning had. The difference is called <strong>training-serving skew</strong>.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>Zero is not the same as unknown<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>A new patient has missed 0 visits. So has a patient who came 40 times. For the model, they look the same. Add a column such as <code>visits before</code>, or keep the value empty and let the model treat it as its own group.</p><p>Whatever you choose, do it in the shared function. If you fill gaps with an average, calculate it from the learning months only.</p></div></details>
+<details class="card"><summary><span class="mode live">Live</span>What stays out<span class="mini">1 min</span><span class="caret">▶</span></summary><div class="body"><p>The model does not need names, phone numbers or the reason for the visit. Leave them out before the data reaches the training job. Then ask who is hurt by a mistake: does the list miss more patients at one clinic, or in one age group? Session 3 turns this into a check.</p></div></details>
+<details class="card"><summary><span class="mode self">Self-study</span>Which AWS tool does what<span class="mini">3 min</span><span class="caret">▶</span></summary><div class="body"><table class="clean"><tr><th>Tool</th><th>What it is for</th></tr><tr><td><strong>AWS Glue, or Spark on EMR</strong></td><td>Large tables, joins, one job each night</td></tr><tr><td><strong>Glue Data Quality, DataBrew</strong></td><td>Rules such as &quot;never empty&quot; and &quot;no visit twice&quot;</td></tr><tr><td><strong>SageMaker Data Wrangler</strong></td><td>Preparing data with little code. It is now part of SageMaker Canvas</td></tr><tr><td><strong>SageMaker Feature Store</strong></td><td>Facts that several models share</td></tr><tr><td><strong>SageMaker Clarify</strong></td><td>Measuring whether one group is missing or treated differently. <strong>Closed to new customers</strong></td></tr></table><p>Older study guides still teach Clarify. The formulas are simple, and AWS now suggests pandas for them. Two are worth knowing for the exam. <strong>Class Imbalance</strong> asks if one group has fewer rows: (a - d) / (a + d). <strong>Difference in Proportions of Labels</strong> asks if one group has the good answer more often.</p><p><a href="https://phoebefu6.github.io/learn-aws-data-engineer-with-phoebe/">AWS Data Engineer ↗</a> covers Glue, Spark and quality rules.</p></div></details>
+<div class="callout example"><span class="ex-pill">Real world</span><p><strong>Say the lower number yourself.</strong> A customer has seen a slide with 98%. You bring 47 of 100. Explain it in one sentence: &quot;The old test could see the letters that we send after a missed visit.&quot; Then give the number that matters to them: about three times as many as without a model.</p></div></section>
+<section class="section" id="demo-1"><div class="section-kicker"><span class="klabel">Coding drill</span><h2>Rebuild the rows</h2><span class="tag demo">★ 25 min · build it yourself</span></div>
+<p class="lede">You get six months of visits and everything that was written down about them. Find the column that gives the answer away. Then build rows that a real morning could have. Work without AI the first time.</p>
+<div class="lp-box" id="drill-timer" data-session="1" data-minutes="25"></div>
+<div class="steps"><div class="step"><p><strong>Look before you code (3 min).</strong> Open both files in <code>starter/session-01</code>. For this patient, what did reception know on 23 March at 07:00?</p><div class="prompt-box good"><span class="label">★ From events.csv</span>visit,patient,what,happened,recorded
+V-1537,P-0239,moved,2026-02-17 14:01,2026-02-17 14:01
+V-1537,P-0239,missed,2026-02-23 16:30,2026-03-02 10:54
+V-1537,P-0239,letter,2026-03-05 10:54,2026-03-05 10:54
+V-2117,P-0239,missed,2026-03-12 16:00,2026-04-01 10:36
+V-2117,P-0239,letter,2026-04-02 10:36,2026-04-02 10:36</div></div><div class="step"><p><strong>Run the tests and watch them fail (1 min).</strong> All seven should fail, because the functions are empty.</p><div class="prompt-box good"><span class="label">★ In the terminal</span>cd starter/session-01
+python3 -m unittest -v</div></div><div class="step"><p><strong>Fill in <code>drill.py</code>, one function at a time (17 min).</strong> <code>known</code> is one line, and everything depends on it. In <code>features</code>, note that <code>missed</code> is about the patient, but <code>moved</code> and <code>letter</code> are about one visit.</p><div class="prompt-box good"><span class="label">★ The five functions</span>known(events, when, clock)            only what was there before that moment
+features(visit, events)               one row for the model
+split(rows, day)                      learn from the past, test on the future
+too_good(rows, columns)               columns that give the answer away
+differences(learned, seen, columns)   what the morning did not see</div></div><div class="step"><p><strong>Print the report (1 min).</strong> Run <code>python3 drill.py</code>. &quot;Found/calls&quot; means: of 100 patients called, how many would not have come? Compare the test with the real mornings, line by line. The last column counts the visits in June whose row is different from the row that the morning had.</p><div class="prompt-box good"><span class="label">★ What you should see</span>too good to be true: letter
+
+                               June, in the test   real mornings    not the same as
+learned from                 right   found/calls     found/calls    in the morning
+the export of 20 July          99%        98/100          41/100    missed 101, letter 132
+the export, without letter     87%        65/100          45/100    missed 101
+what had happened by 07:00     84%        43/100          43/100    missed 8
+what we knew at 07:00          84%        47/100          47/100
+
+Without a model: say that everybody comes, and you are 84% right. Call anybody, and you find 16 of 100.</div></div><div class="step"><p><strong>Tell the customer (3 min).</strong> Out loud, in under a minute: why was 98 wrong, what do they get, and is that worth five calls a day? Then stop the timer.</p></div></div>
+<div class="callout tip"><p><strong>One good answer.</strong> "The old test looked perfect because it could see our own letters, and we send those after a missed visit. In real mornings, that model was right for 41 of 100 calls. The new one is right for 47. That is not perfect, but without a model you would find 16. And this time the test and the real mornings agree, so you can plan with it."</p></div><div class="callout tip"><p><strong>Did the clean rows make the list better?</strong> Not clearly. 47 against 41 or 45 is a small difference, and it does not stay when the data is made again with other random numbers. What changed is the promise: the test now says what really happens. With real data, the damage to the list can be larger.</p></div><details class="card"><summary><span class="mode self">Self-study</span>Compare with a worked answer<span class="mini">5 min</span><span class="caret">▶</span></summary><div class="body"><p>Look only after your tests pass, or when the 25 minutes are up. Yours can look different and still be right.</p><div class="prompt-box good"><span class="label">★ solution.py</span>def known(events: list[dict], when: str, clock: str = "recorded") -&gt; list[dict]:
+    """The events from before `when`. `clock` says which time counts: "recorded" or "happened"."""
+    return [event for event in events if event[clock] &lt; when]
+
+
+def features(visit: dict, events: list[dict]) -&gt; dict:
+    """One row for the model, made only from this visit and from the events of this patient that you are given:
+
+    ahead   days between the call and the visit, as text: "0-2", "3-9" or "10+"
+    missed  how many "missed" events the patient has: 0, 1, or 2 for two and more
+    moved   1 if this visit was moved, or else 0
+    letter  1 if there was a letter about this visit, or else 0
+    """
+    days = (date.fromisoformat(visit["starts"][:10]) - date.fromisoformat(visit["booked"])).days
+    about = [event["what"] for event in events if event["visit"] == visit["visit"]]
+    return {
+        "ahead": "0-2" if days &lt; 3 else "3-9" if days &lt; 10 else "10+",
+        "missed": min(2, sum(event["what"] == "missed" for event in events)),
+        "moved": int("moved" in about),
+        "letter": int("letter" in about),
+    }
+
+
+def split(rows: list[dict], day: str) -&gt; tuple[list[dict], list[dict]]:
+    """(rows to learn from, rows to test on). A row whose visit starts before `day` is for learning."""
+    return [row for row in rows if row["starts"] &lt; day], [row for row in rows if row["starts"] &gt;= day]
+
+
+def too_good(rows: list[dict], columns: list[str], limit: float = 0.9, least: int = 30) -&gt; list[str]:
+    """The columns that nearly give the answer away.
+
+    A column is too good if one of its values has at least `least` rows, and in `limit` or more of them the patient
+    did not come (row["came"] is "no").
+    """
+    found = []
+    for column in columns:
+        groups = defaultdict(list)
+        for row in rows:
+            groups[row[column]].append(row["came"] == "no")
+        if any(len(group) &gt;= least and sum(group) / len(group) &gt;= limit for group in groups.values()):
+            found.append(column)
+    return found
+
+
+def differences(learned: list[dict], seen: list[dict], columns: list[str]) -&gt; dict:
+    """In how many visits does each column have another value than in the morning? {column: number}, without the zeros.
+
+    Both lists have the same visits, but not always in the same order. row["visit"] is the visit.
+    """
+    live = {row["visit"]: row for row in seen}
+    count = {column: sum(row[column] != live[row["visit"]][column] for row in learned) for column in columns}
+    return {column: number for column, number in count.items() if number}
+
+
+# ---- given: a small model, and the report ----
+def make_rows(visits: list[dict], events: list[dict], when, clock: str) -&gt; list[dict]:
+    """One row for each visit. `when` is a function that says at what moment we look at the events."""
+    mine = defaultdict(list)
+    for event in events:
+        mine[event["patient"]].append(event)
+    return [{"visit": v["visit"], "starts": v["starts"], "came": v["came"], **features(v, known(mine[v["patient"]], when(v), clock))} for v in visits]
+
+
+def learn(rows: list[dict], columns: list[str]):
+    """A very small model: find the earlier visits with the same values. What share of those patients did not come?
+
+    It adds ten average visits to each group, so that a group with one visit does not decide too much.
+    """
+    groups = defaultdict(list)
+    for row in rows:
+        groups[tuple(row[column] for column in columns)].append(row["came"] == "no")
+    average = sum(row["came"] == "no" for row in rows) / len(rows)
+
+    def score(row: dict) -&gt; float:
+        same = groups.get(tuple(row[column] for column in columns), [])
+        return (sum(same) + 10 * average) / (len(same) + 10)
+    return score
+
+
+def right(score, rows: list[dict]) -&gt; float:
+    """Of 100 visits, for how many is the model right?"""
+    return 100 * sum((score(row) &gt; 0.5) == (row["came"] == "no") for row in rows) / len(rows)
+
+
+def calls(score, rows: list[dict], each_day: int = 5) -&gt; tuple[int, int]:
+    """The list for each morning: (patients who would really not come, patients called)."""
+    days = defaultdict(list)
+    for row in rows:
+        days[row["starts"][:10]].append(row)
+    picked = [row for day in days.values() for row in sorted(day, key=lambda r: (-score(r), r["visit"]))[:each_day]]
+    return sum(row["came"] == "no" for row in picked), len(picked)</div></div></details><details class="card"><summary><span class="mode self">Self-study</span>Stretch: two more leaks<span class="mini">15 min</span><span class="caret">▶</span></summary><div class="body"><p><strong>The other side.</strong> Change <code>too_good</code> so that it also finds values where at least 99% of the patients came. Does it now find <code>missed</code> in the export? Look at the table in part 1.</p><p><strong>The answers have a clock too.</strong> You learn from January to May on the morning of 1 June. But 55 missed visits from before June were typed in later than 07:00 that day. For the model, those patients came. Take them out, and run the report again. Session 5 comes back to results that arrive late.</p></div></details></section>
+<section class="section" id="exercise"><div class="section-kicker"><span class="klabel">Homework</span><h2>Before session 2</h2><span class="tag exercise">30 min</span></div>
+<ol><li><strong>Repeat the drill in a week</strong> from a blank <code>drill.py</code>. Aim to beat your time.</li><li><strong>Do it once with an AI assistant.</strong> Give it both files and ask for a good model. Does it use the letter? Does it ask when a column is filled in?</li><li><strong>Take one table at work.</strong> For five columns, write down who fills them in, and when. Which of them could you use to predict something on the same morning?</li></ol></section>
+<section class="section" id="quiz"><div class="section-kicker"><span class="klabel">Check yourself</span><h2>Three questions</h2></div>
+<p>Clear all three to stamp session 1 in your passport.</p><div class="quiz-q" data-answer="2"><p class="qtext">1 · In the export, a column shows how many visits each patient has missed. Why is it a problem?</p><button class="qopt" type="button">A · It has too few values</button><button class="qopt" type="button">B · Counting takes too long</button><button class="qopt" type="button">C · It also counts visits missed after that morning</button><button class="qopt" type="button">D · A model cannot use numbers</button><p class="qwhy">The export shows the total of today. For a visit in March, it includes April, and even the March visit itself.</p></div><div class="quiz-q" data-answer="0"><p class="qtext">2 · A visit was missed on 12 March and typed in on 1 April. In Feature Store, which event time lets you rebuild the rows of 23 March correctly?</p><button class="qopt" type="button">A · 1 April, when you knew it</button><button class="qopt" type="button">B · 12 March, when it happened</button><button class="qopt" type="button">C · The day of the training</button><button class="qopt" type="button">D · It makes no difference</button><p class="qwhy">The filter for old days uses the event time. With 12 March, the row of 23 March would contain a fact that nobody knew.</p></div><div class="quiz-q" data-answer="3"><p class="qtext">3 · 16 of 100 patients do not come. A model is 84% right. What do you know?</p><button class="qopt" type="button">A · It is a good model</button><button class="qopt" type="button">B · It finds 84% of the missed visits</button><button class="qopt" type="button">C · It is better than calling anybody</button><button class="qopt" type="button">D · Very little: saying that everybody comes gives the same result</button><p class="qwhy">When one answer is rare, count what you need: of the patients called, how many would not have come?</p></div><p class="quiz-score"></p></section>
+<section class="section" id="official"><div class="section-kicker"><span class="klabel">Sources covered</span><h2>What this session teaches, and where it came from</h2></div>
+<div class="covered"><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: Feature Store concepts, creating a dataset, offline store</span><span class="note">Online and offline store, event time, time travel query; read 2026-12-26. Not run</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">SageMaker AI Developer Guide: Clarify availability change, bias metrics, Data Wrangler</span><span class="note">Closed to new customers, two formulas, now part of Canvas; read 2026-12-26</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS price list for SageMaker, US East</span><span class="note">Feature Store prices; list of 2026-12-25</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">AWS Certified Machine Learning Engineer - Associate exam guide, MLA-C02</span><span class="note">Tasks 1.1 to 1.3 in part: features, class imbalance, cleaning</span></div><div class="covered-row"><span class="status pill light">◐</span><span class="name">Labelling data, text and images, streaming data</span><span class="note">Named in the exam, not practised here</span></div><div class="covered-row"><span class="status pill solid">✓</span><span class="name">Brackenhall Clinics</span><span class="note">Constructed example. The visits, patients and letters are invented</span></div></div></section>
+<section class="cheat" id="cheatsheet"><h3>Session 1 cheat sheet <span>· pin this</span></h3><div class="grid-2"><div class="cheat-item"><b>When is it filled in?</b><span>After the visit means: not for the model.</span></div><div class="cheat-item"><b>Totals grow</b><span>An export shows today, not that morning.</span></div><div class="cheat-item"><b>Two clocks</b><span>When it was true, and when you knew it. Use the second.</span></div><div class="cheat-item"><b>Test on later days</b><span>Learn from January to May, test on June.</span></div><div class="cheat-item"><b>One function</b><span>The same code for training and for the list.</span></div><div class="cheat-item"><b>Count the calls</b><span>Of 100 patients called, how many would not have come?</span></div></div></section>
+<div class="callout next"><span class="nx-pill">Next session</span><p>Train it without paying twice. AWS sells spare machines for much less, but it can take them back in the middle of your work. Next, you write a training job that continues where it stopped.</p></div>
+<footer class="pagefoot"><span>Session 1 of 6 · learn-aws-ml-engineer-with-phoebe · by Phoebe Fu &nbsp;·&nbsp; 📚 <a href="https://phoebefu6.github.io/learn-with-phoebe/">Learn with Phoebe ↗</a></span><span><a href="../index.html">← Course home</a> &nbsp;·&nbsp; <a href="02-train-without-paying-twice.html">Next: Train it without paying twice →</a></span></footer>
+</main>
+<script src="../assets/timer.js?v=1"></script>
+<script src="../assets/s01-live.js?v=1"></script>
+<script src="../assets/app.js?v=1"></script>
+</body>
+</html>
